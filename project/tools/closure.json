@@ -1,0 +1,5202 @@
+{
+ "root_set": [
+  "src/models/inkling2/config.cpp",
+  "src/models/inkling2/config.h",
+  "src/models/inkling2/cpu_experts.cpp",
+  "src/models/inkling2/cpu_experts.h",
+  "src/models/inkling2/executor.cpp",
+  "src/models/inkling2/executor.h",
+  "src/models/inkling2/kernels.cu",
+  "src/models/inkling2/kernels.h",
+  "src/models/inkling2/kv_codec.cuh",
+  "src/models/inkling2/kv_format.cpp",
+  "src/models/inkling2/kv_format.h",
+  "src/models/inkling2/kv_planes.cu",
+  "src/models/inkling2/kv_planes.h",
+  "src/models/inkling2/model.cpp",
+  "src/models/inkling2/model.h",
+  "src/models/inkling2/situ.h",
+  "src/models/inkling2/vision.cpp",
+  "src/models/inkling2/vision.h",
+  "src/models/inkling2/vision_kernels.cu",
+  "src/models/inkling2/vision_kernels.h",
+  "src/models/qwen3_5/execution/expert_runtime.h",
+  "src/models/qwen3_5/execution/parameters.h",
+  "src/models/qwen3_5/expert_admission.h",
+  "src/models/qwen3_5/frontend/frontend.h",
+  "src/models/qwen3_5/load.h",
+  "src/models/qwen3_5/measurement.h",
+  "src/models/qwen3_5/model.h",
+  "src/models/qwen3_5/program/runtime_types.h",
+  "src/runtime/engine/engine.cpp",
+  "src/runtime/engine/inkling2_core.cpp",
+  "src/runtime/engine/inkling2_core.h",
+  "src/runtime/engine/model_instance.cpp",
+  "src/runtime/engine/model_instance.h"
+ ],
+ "deleted_families": [
+  "qwen4_exp",
+  "deepseek_v41",
+  "gemma4",
+  "flint"
+ ],
+ "closure_size": 216,
+ "closure": [
+  "include/ninfer/base.h",
+  "include/ninfer/engine.h",
+  "include/ninfer/engine_options.h",
+  "include/ninfer/kv_cache_storage.h",
+  "include/ninfer/model_enums.h",
+  "include/ninfer/observability/execution.h",
+  "include/ninfer/observability/resources.h",
+  "include/ninfer/observability/snapshot.h",
+  "include/ninfer/ops/argmax.h",
+  "include/ninfer/ops/linear.h",
+  "include/ninfer/ops/linear_policy.h",
+  "include/ninfer/ops/logprob_topk.h",
+  "include/ninfer/ops/moe_expert_prefetch.h",
+  "include/ninfer/ops/readout_logprobs.h",
+  "include/ninfer/ops/rope.h",
+  "include/ninfer/ops/sampling.h",
+  "include/ninfer/ops/sparse_moe.h",
+  "include/ninfer/ops/speculative_round.h",
+  "include/ninfer/ops/target_logprobs.h",
+  "include/ninfer/ops/weight_input.h",
+  "include/ninfer/request.h",
+  "include/ninfer/startup.h",
+  "include/ninfer/types.h",
+  "include/ninfer/types_fwd.h",
+  "src/artifact/binder.h",
+  "src/artifact/formats.h",
+  "src/artifact/framing.h",
+  "src/artifact/materializer.h",
+  "src/artifact/reader.h",
+  "src/artifact/schema.h",
+  "src/artifact/selection.h",
+  "src/calibration/device_calibration.h",
+  "src/calibration/route_catalog.h",
+  "src/core/arena.h",
+  "src/core/cpu_spin_pool.h",
+  "src/core/cyclic_kv_cache.h",
+  "src/core/decode_graph.h",
+  "src/core/device.h",
+  "src/core/device_buffer.h",
+  "src/core/device_launch.h",
+  "src/core/device_snapshot.h",
+  "src/core/device_wait.h",
+  "src/core/dtype.h",
+  "src/core/evictable_weight_pool.h",
+  "src/core/expert_delivery.h",
+  "src/core/expert_disk.h",
+  "src/core/expert_parallel.h",
+  "src/core/expert_split.h",
+  "src/core/expert_tier.h",
+  "src/core/gpu_clock_floor.h",
+  "src/core/growable_region.h",
+  "src/core/host_memory.h",
+  "src/core/host_pages.h",
+  "src/core/io_priority.h",
+  "src/core/layout.h",
+  "src/core/mapped_host_copy.h",
+  "src/core/nvtx.h",
+  "src/core/paged_kv_page.h",
+  "src/core/paged_kv_storage.h",
+  "src/core/paged_kv_view.h",
+  "src/core/pdl_arch.cuh",
+  "src/core/pdl_scope.h",
+  "src/core/pinned_memory.h",
+  "src/core/qtype.h",
+  "src/core/snapshot_checksum.h",
+  "src/core/stage_link.h",
+  "src/core/stage_plan.h",
+  "src/core/startup.h",
+  "src/core/tensor.h",
+  "src/core/tensor_parallel.h",
+  "src/core/tensor_split.h",
+  "src/core/transfer_work.h",
+  "src/core/vmm.h",
+  "src/core/wddm_budget.h",
+  "src/core/weight.h",
+  "src/core/weight_view.h",
+  "src/core/wide_math.h",
+  "src/core/zero_pages.h",
+  "src/models/divided_head.h",
+  "src/models/dspine/config.h",
+  "src/models/dspine/drafter.h",
+  "src/models/dspine/model.h",
+  "src/models/dspine/runtime.h",
+  "src/models/expert_parallel.h",
+  "src/models/expert_profile.h",
+  "src/models/inkling2/config.cpp",
+  "src/models/inkling2/config.h",
+  "src/models/inkling2/cpu_experts.cpp",
+  "src/models/inkling2/cpu_experts.h",
+  "src/models/inkling2/executor.cpp",
+  "src/models/inkling2/executor.h",
+  "src/models/inkling2/kernels.cu",
+  "src/models/inkling2/kernels.h",
+  "src/models/inkling2/kv_codec.cuh",
+  "src/models/inkling2/kv_format.cpp",
+  "src/models/inkling2/kv_format.h",
+  "src/models/inkling2/kv_planes.cu",
+  "src/models/inkling2/kv_planes.h",
+  "src/models/inkling2/model.cpp",
+  "src/models/inkling2/model.h",
+  "src/models/inkling2/situ.h",
+  "src/models/inkling2/vision.cpp",
+  "src/models/inkling2/vision.h",
+  "src/models/inkling2/vision_kernels.cu",
+  "src/models/inkling2/vision_kernels.h",
+  "src/models/kv_storage_name.h",
+  "src/models/load_options.h",
+  "src/models/qwen3_5/auxiliary_replicas.h",
+  "src/models/qwen3_5/config.h",
+  "src/models/qwen3_5/execution/expert_runtime.h",
+  "src/models/qwen3_5/execution/parameters.h",
+  "src/models/qwen3_5/execution/steering.h",
+  "src/models/qwen3_5/expert_admission.h",
+  "src/models/qwen3_5/expert_layout.h",
+  "src/models/qwen3_5/expert_sources.h",
+  "src/models/qwen3_5/frontend/chat_template.h",
+  "src/models/qwen3_5/frontend/frontend.h",
+  "src/models/qwen3_5/frontend/graft.h",
+  "src/models/qwen3_5/frontend/output_session.h",
+  "src/models/qwen3_5/frontend/prepared_prompt.h",
+  "src/models/qwen3_5/frontend/processor.h",
+  "src/models/qwen3_5/frontend/resources.h",
+  "src/models/qwen3_5/frontend/steering.h",
+  "src/models/qwen3_5/frontend/tokenizer.h",
+  "src/models/qwen3_5/load.h",
+  "src/models/qwen3_5/load/bindings.h",
+  "src/models/qwen3_5/measurement.h",
+  "src/models/qwen3_5/model.h",
+  "src/models/qwen3_5/ngram.h",
+  "src/models/qwen3_5/program/ngram_proposer.h",
+  "src/models/qwen3_5/program/program.h",
+  "src/models/qwen3_5/program/runtime_types.h",
+  "src/models/qwen3_5/weights.h",
+  "src/models/registry.h",
+  "src/ops/common/device_route.h",
+  "src/ops/common/device_route_lookup.h",
+  "src/ops/common/device_tier.h",
+  "src/ops/common/fixed_point.cuh",
+  "src/ops/common/math.cuh",
+  "src/ops/common/math.h",
+  "src/ops/common/memory.cuh",
+  "src/ops/common/mma.cuh",
+  "src/ops/common/pre_sm80.cuh",
+  "src/ops/common/silu.h",
+  "src/ops/common/sm70_emulation.cuh",
+  "src/ops/common/sm75_mma.cuh",
+  "src/ops/common/warp.cuh",
+  "src/ops/kernel/paged_kv_address.cuh",
+  "src/ops/kv_cache/e8_root_codec.cuh",
+  "src/ops/kv_cache/fp8_e4m3_row_codec.cuh",
+  "src/ops/kv_cache/hadamard_d256.cuh",
+  "src/ops/kv_cache/int8_g64_codec.cuh",
+  "src/ops/kv_cache/kv_row.h",
+  "src/ops/kv_cache/kv_row_codec.cuh",
+  "src/ops/kv_cache/nvfp4_group16_codec.cuh",
+  "src/ops/kv_cache/row128.h",
+  "src/ops/kv_cache/row128_codec.cuh",
+  "src/ops/linear/gguf/ggml_bridge.h",
+  "src/ops/linear/gguf/ggml_bridge_args.h",
+  "src/ops/linear/gguf/gguf_linear.h",
+  "src/ops/linear/gguf/q8_1_value.cuh",
+  "src/ops/linear/nvfp4/nvfp4_codec.cuh",
+  "src/ops/linear/nvfp4/nvfp4_e4m3_scale.h",
+  "src/ops/moe_experts/gguf_expert_cpu.h",
+  "src/ops/sparse_moe/streamed_cpu.h",
+  "src/runtime/contract/execution.h",
+  "src/runtime/contract/grammar_masks.h",
+  "src/runtime/contract/lookup_draft.h",
+  "src/runtime/contract/mtp_adaptive.h",
+  "src/runtime/contract/request.h",
+  "src/runtime/contract/resources.h",
+  "src/runtime/contract/rope_scaling.h",
+  "src/runtime/contract/sampling.h",
+  "src/runtime/contract/timing.h",
+  "src/runtime/engine/admission_policy.h",
+  "src/runtime/engine/bad_words_rewind.h",
+  "src/runtime/engine/causal_score_core.h",
+  "src/runtime/engine/context_cache/context_cost.h",
+  "src/runtime/engine/context_cache/context_portfolio_value.h",
+  "src/runtime/engine/context_cache/hybrid_resource_manager.h",
+  "src/runtime/engine/context_cache/materialization_budget.h",
+  "src/runtime/engine/context_cache/materialization_planner.h",
+  "src/runtime/engine/context_cache/resource_manager.h",
+  "src/runtime/engine/context_cache/resource_search.h",
+  "src/runtime/engine/context_cache/seal_window_claim.h",
+  "src/runtime/engine/context_cache/shared_candidate_ranking.h",
+  "src/runtime/engine/context_cache/shared_capture_planner.h",
+  "src/runtime/engine/context_image_store.h",
+  "src/runtime/engine/device_profile.h",
+  "src/runtime/engine/diagnostics.h",
+  "src/runtime/engine/effective_thinking_budget.h",
+  "src/runtime/engine/engine.cpp",
+  "src/runtime/engine/engine_core.h",
+  "src/runtime/engine/generation_budget.h",
+  "src/runtime/engine/host_memory.h",
+  "src/runtime/engine/inkling2_core.cpp",
+  "src/runtime/engine/inkling2_core.h",
+  "src/runtime/engine/kv_capacity.h",
+  "src/runtime/engine/model_instance.cpp",
+  "src/runtime/engine/model_instance.h",
+  "src/runtime/engine/pinned_block.h",
+  "src/runtime/engine/prefill_pacing.h",
+  "src/runtime/engine/request_record.h",
+  "src/runtime/engine/scheduler.h",
+  "src/runtime/engine/session_slot_record.h",
+  "src/runtime/engine/session_slots.h",
+  "src/runtime/engine/slot_spill_guard.h",
+  "src/runtime/engine/worker_fault.h",
+  "src/runtime/engine/worker_recovery.h",
+  "src/runtime/prefix_cache/block_hash.h",
+  "src/runtime/prefix_cache/cost.h",
+  "src/runtime/prefix_cache/tap_planner.h",
+  "src/text/bad_words.h",
+  "src/text/byte_span.h",
+  "src/text/jinja.h",
+  "src/text/structured_output.h"
+ ],
+ "by_area": {
+  "include": [
+   "include/ninfer/base.h",
+   "include/ninfer/engine.h",
+   "include/ninfer/engine_options.h",
+   "include/ninfer/kv_cache_storage.h",
+   "include/ninfer/model_enums.h",
+   "include/ninfer/observability/execution.h",
+   "include/ninfer/observability/resources.h",
+   "include/ninfer/observability/snapshot.h",
+   "include/ninfer/ops/argmax.h",
+   "include/ninfer/ops/linear.h",
+   "include/ninfer/ops/linear_policy.h",
+   "include/ninfer/ops/logprob_topk.h",
+   "include/ninfer/ops/moe_expert_prefetch.h",
+   "include/ninfer/ops/readout_logprobs.h",
+   "include/ninfer/ops/rope.h",
+   "include/ninfer/ops/sampling.h",
+   "include/ninfer/ops/sparse_moe.h",
+   "include/ninfer/ops/speculative_round.h",
+   "include/ninfer/ops/target_logprobs.h",
+   "include/ninfer/ops/weight_input.h",
+   "include/ninfer/request.h",
+   "include/ninfer/startup.h",
+   "include/ninfer/types.h",
+   "include/ninfer/types_fwd.h"
+  ],
+  "artifact": [
+   "src/artifact/binder.h",
+   "src/artifact/formats.h",
+   "src/artifact/framing.h",
+   "src/artifact/materializer.h",
+   "src/artifact/reader.h",
+   "src/artifact/schema.h",
+   "src/artifact/selection.h"
+  ],
+  "calibration": [
+   "src/calibration/device_calibration.h",
+   "src/calibration/route_catalog.h"
+  ],
+  "core": [
+   "src/core/arena.h",
+   "src/core/cpu_spin_pool.h",
+   "src/core/cyclic_kv_cache.h",
+   "src/core/decode_graph.h",
+   "src/core/device.h",
+   "src/core/device_buffer.h",
+   "src/core/device_launch.h",
+   "src/core/device_snapshot.h",
+   "src/core/device_wait.h",
+   "src/core/dtype.h",
+   "src/core/evictable_weight_pool.h",
+   "src/core/expert_delivery.h",
+   "src/core/expert_disk.h",
+   "src/core/expert_parallel.h",
+   "src/core/expert_split.h",
+   "src/core/expert_tier.h",
+   "src/core/gpu_clock_floor.h",
+   "src/core/growable_region.h",
+   "src/core/host_memory.h",
+   "src/core/host_pages.h",
+   "src/core/io_priority.h",
+   "src/core/layout.h",
+   "src/core/mapped_host_copy.h",
+   "src/core/nvtx.h",
+   "src/core/paged_kv_page.h",
+   "src/core/paged_kv_storage.h",
+   "src/core/paged_kv_view.h",
+   "src/core/pdl_arch.cuh",
+   "src/core/pdl_scope.h",
+   "src/core/pinned_memory.h",
+   "src/core/qtype.h",
+   "src/core/snapshot_checksum.h",
+   "src/core/stage_link.h",
+   "src/core/stage_plan.h",
+   "src/core/startup.h",
+   "src/core/tensor.h",
+   "src/core/tensor_parallel.h",
+   "src/core/tensor_split.h",
+   "src/core/transfer_work.h",
+   "src/core/vmm.h",
+   "src/core/wddm_budget.h",
+   "src/core/weight.h",
+   "src/core/weight_view.h",
+   "src/core/wide_math.h",
+   "src/core/zero_pages.h"
+  ],
+  "models/(root)": [
+   "src/models/divided_head.h",
+   "src/models/expert_parallel.h",
+   "src/models/expert_profile.h",
+   "src/models/kv_storage_name.h",
+   "src/models/load_options.h",
+   "src/models/registry.h"
+  ],
+  "models/dspine": [
+   "src/models/dspine/config.h",
+   "src/models/dspine/drafter.h",
+   "src/models/dspine/model.h",
+   "src/models/dspine/runtime.h"
+  ],
+  "models/inkling2": [
+   "src/models/inkling2/config.cpp",
+   "src/models/inkling2/config.h",
+   "src/models/inkling2/cpu_experts.cpp",
+   "src/models/inkling2/cpu_experts.h",
+   "src/models/inkling2/executor.cpp",
+   "src/models/inkling2/executor.h",
+   "src/models/inkling2/kernels.cu",
+   "src/models/inkling2/kernels.h",
+   "src/models/inkling2/kv_codec.cuh",
+   "src/models/inkling2/kv_format.cpp",
+   "src/models/inkling2/kv_format.h",
+   "src/models/inkling2/kv_planes.cu",
+   "src/models/inkling2/kv_planes.h",
+   "src/models/inkling2/model.cpp",
+   "src/models/inkling2/model.h",
+   "src/models/inkling2/situ.h",
+   "src/models/inkling2/vision.cpp",
+   "src/models/inkling2/vision.h",
+   "src/models/inkling2/vision_kernels.cu",
+   "src/models/inkling2/vision_kernels.h"
+  ],
+  "models/qwen3_5": [
+   "src/models/qwen3_5/auxiliary_replicas.h",
+   "src/models/qwen3_5/config.h",
+   "src/models/qwen3_5/execution/expert_runtime.h",
+   "src/models/qwen3_5/execution/parameters.h",
+   "src/models/qwen3_5/execution/steering.h",
+   "src/models/qwen3_5/expert_admission.h",
+   "src/models/qwen3_5/expert_layout.h",
+   "src/models/qwen3_5/expert_sources.h",
+   "src/models/qwen3_5/frontend/chat_template.h",
+   "src/models/qwen3_5/frontend/frontend.h",
+   "src/models/qwen3_5/frontend/graft.h",
+   "src/models/qwen3_5/frontend/output_session.h",
+   "src/models/qwen3_5/frontend/prepared_prompt.h",
+   "src/models/qwen3_5/frontend/processor.h",
+   "src/models/qwen3_5/frontend/resources.h",
+   "src/models/qwen3_5/frontend/steering.h",
+   "src/models/qwen3_5/frontend/tokenizer.h",
+   "src/models/qwen3_5/load.h",
+   "src/models/qwen3_5/load/bindings.h",
+   "src/models/qwen3_5/measurement.h",
+   "src/models/qwen3_5/model.h",
+   "src/models/qwen3_5/ngram.h",
+   "src/models/qwen3_5/program/ngram_proposer.h",
+   "src/models/qwen3_5/program/program.h",
+   "src/models/qwen3_5/program/runtime_types.h",
+   "src/models/qwen3_5/weights.h"
+  ],
+  "ops/common": [
+   "src/ops/common/device_route.h",
+   "src/ops/common/device_route_lookup.h",
+   "src/ops/common/device_tier.h",
+   "src/ops/common/fixed_point.cuh",
+   "src/ops/common/math.cuh",
+   "src/ops/common/math.h",
+   "src/ops/common/memory.cuh",
+   "src/ops/common/mma.cuh",
+   "src/ops/common/pre_sm80.cuh",
+   "src/ops/common/silu.h",
+   "src/ops/common/sm70_emulation.cuh",
+   "src/ops/common/sm75_mma.cuh",
+   "src/ops/common/warp.cuh"
+  ],
+  "ops/kernel": [
+   "src/ops/kernel/paged_kv_address.cuh"
+  ],
+  "ops/kv_cache": [
+   "src/ops/kv_cache/e8_root_codec.cuh",
+   "src/ops/kv_cache/fp8_e4m3_row_codec.cuh",
+   "src/ops/kv_cache/hadamard_d256.cuh",
+   "src/ops/kv_cache/int8_g64_codec.cuh",
+   "src/ops/kv_cache/kv_row.h",
+   "src/ops/kv_cache/kv_row_codec.cuh",
+   "src/ops/kv_cache/nvfp4_group16_codec.cuh",
+   "src/ops/kv_cache/row128.h",
+   "src/ops/kv_cache/row128_codec.cuh"
+  ],
+  "ops/linear": [
+   "src/ops/linear/gguf/ggml_bridge.h",
+   "src/ops/linear/gguf/ggml_bridge_args.h",
+   "src/ops/linear/gguf/gguf_linear.h",
+   "src/ops/linear/gguf/q8_1_value.cuh",
+   "src/ops/linear/nvfp4/nvfp4_codec.cuh",
+   "src/ops/linear/nvfp4/nvfp4_e4m3_scale.h"
+  ],
+  "ops/moe_experts": [
+   "src/ops/moe_experts/gguf_expert_cpu.h"
+  ],
+  "ops/sparse_moe": [
+   "src/ops/sparse_moe/streamed_cpu.h"
+  ],
+  "runtime": [
+   "src/runtime/contract/execution.h",
+   "src/runtime/contract/grammar_masks.h",
+   "src/runtime/contract/lookup_draft.h",
+   "src/runtime/contract/mtp_adaptive.h",
+   "src/runtime/contract/request.h",
+   "src/runtime/contract/resources.h",
+   "src/runtime/contract/rope_scaling.h",
+   "src/runtime/contract/sampling.h",
+   "src/runtime/contract/timing.h",
+   "src/runtime/engine/admission_policy.h",
+   "src/runtime/engine/bad_words_rewind.h",
+   "src/runtime/engine/causal_score_core.h",
+   "src/runtime/engine/context_cache/context_cost.h",
+   "src/runtime/engine/context_cache/context_portfolio_value.h",
+   "src/runtime/engine/context_cache/hybrid_resource_manager.h",
+   "src/runtime/engine/context_cache/materialization_budget.h",
+   "src/runtime/engine/context_cache/materialization_planner.h",
+   "src/runtime/engine/context_cache/resource_manager.h",
+   "src/runtime/engine/context_cache/resource_search.h",
+   "src/runtime/engine/context_cache/seal_window_claim.h",
+   "src/runtime/engine/context_cache/shared_candidate_ranking.h",
+   "src/runtime/engine/context_cache/shared_capture_planner.h",
+   "src/runtime/engine/context_image_store.h",
+   "src/runtime/engine/device_profile.h",
+   "src/runtime/engine/diagnostics.h",
+   "src/runtime/engine/effective_thinking_budget.h",
+   "src/runtime/engine/engine.cpp",
+   "src/runtime/engine/engine_core.h",
+   "src/runtime/engine/generation_budget.h",
+   "src/runtime/engine/host_memory.h",
+   "src/runtime/engine/inkling2_core.cpp",
+   "src/runtime/engine/inkling2_core.h",
+   "src/runtime/engine/kv_capacity.h",
+   "src/runtime/engine/model_instance.cpp",
+   "src/runtime/engine/model_instance.h",
+   "src/runtime/engine/pinned_block.h",
+   "src/runtime/engine/prefill_pacing.h",
+   "src/runtime/engine/request_record.h",
+   "src/runtime/engine/scheduler.h",
+   "src/runtime/engine/session_slot_record.h",
+   "src/runtime/engine/session_slots.h",
+   "src/runtime/engine/slot_spill_guard.h",
+   "src/runtime/engine/worker_fault.h",
+   "src/runtime/engine/worker_recovery.h",
+   "src/runtime/prefix_cache/block_hash.h",
+   "src/runtime/prefix_cache/cost.h",
+   "src/runtime/prefix_cache/tap_planner.h"
+  ],
+  "text": [
+   "src/text/bad_words.h",
+   "src/text/byte_span.h",
+   "src/text/jinja.h",
+   "src/text/structured_output.h"
+  ]
+ },
+ "ops": {
+  "attn_input_proj": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/attn_input_proj_bench.cu",
+    "bench/ops/q4_q5_attn_input_schedule_bench.cu",
+    "bench/ops/q8_dflash2_schedule_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/linear/test_nvfp4_int8.cpp",
+    "tests/ops/linear/test_nvfp4_int8_fused_norm.cpp",
+    "tests/ops/linear_swiglu/test_q4a8_int.cpp",
+    "tests/ops/linear_swiglu/test_w4_cublas_prefill.cpp",
+    "tests/ops/test_attn_input_proj.cpp",
+    "tests/ops/test_attn_input_proj_fused_rmsnorm.cpp",
+    "tests/ops/test_attn_input_small_t.cpp",
+    "tests/ops/test_nvfp4_int8_real.cpp",
+    "tests/ops/test_route_coverage.cpp"
+   ]
+  },
+  "candidate_selector": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "ops/wrapper": [
+     "src/ops/wrapper/candidate_selector.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "ops/wrapper": [
+     "src/ops/wrapper/candidate_selector.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/candidate_selector_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/test_candidate_selector.cpp",
+    "tests/ops/test_dflash2_ops.cpp"
+   ]
+  },
+  "common": {
+   "in_inkling_closure": true,
+   "closure_chain": [
+    "src/runtime/engine/model_instance.cpp",
+    "src/ops/common/device_route.h"
+   ],
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.h",
+     "src/calibration/route_catalog.h"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a8.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a8_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_output.cuh",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_a4.cu",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_a4_tma.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_output.cuh",
+     "src/ops/gdn_input_proj/gdn_conv.cuh",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_a4.cu",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_a4_tma.cu",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_output.cuh",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_w4a4.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_a16_gemv.cuh",
+     "src/ops/linear/bf16/bf16_a16_tma_mma.cuh",
+     "src/ops/linear/bf16/bf16_gemm_mma.cuh",
+     "src/ops/linear/bf16/bf16_gemv.cuh",
+     "src/ops/linear/bf16/bf16_launch.cuh",
+     "src/ops/linear/bf16/bf16_mma_common.cuh",
+     "src/ops/linear/bf16/bf16_n256_k5120.cuh",
+     "src/ops/linear/bf16/bf16_schedule.cuh"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_decode.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a8.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a8_unified.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_a4.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_a4_tma.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_w4a4.cu"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/chunked/output.cuh",
+     "src/ops/linear_attention/gated_delta_net/chunked/prepare_wy_wu.cuh",
+     "src/ops/linear_attention/gated_delta_net/chunked/state_passing.cuh",
+     "src/ops/linear_attention/gated_delta_net/common.cuh",
+     "src/ops/linear_attention/gated_delta_net/gated_delta_net.cpp",
+     "src/ops/linear_attention/gated_delta_net/recurrent.cuh",
+     "src/ops/linear_attention/gated_delta_net/two_stage/launch.h",
+     "src/ops/linear_attention/gated_delta_net/two_stage/prepare.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_output.cuh",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_output_unified.cuh",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_a4.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_a4_tma.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_decode.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_epilogue.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/common/bf16_attention.cuh",
+     "src/ops/softmax_attention/common/context_query.cuh",
+     "src/ops/softmax_attention/common/history_rescale.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt_sm75.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/small_t_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_plan.cpp",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t_kernels.cu",
+     "src/ops/sparse_moe/sparse_moe_route.cuh",
+     "src/ops/sparse_moe/streamed_cpu.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/device_profile.h",
+     "src/runtime/engine/model_instance.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/model.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp",
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/kernels.cu",
+     "src/models/inkling2/situ.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.h",
+     "src/models/qwen3_5/load/bindings.h",
+     "src/models/qwen3_5/program/planning/startup.cpp"
+    ],
+    "ops/qsa_indexer": [
+     "src/ops/qsa_indexer/qsa_indexer.cu"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/sampling.cpp",
+     "src/ops/wrapper/sparse_moe.cpp",
+     "src/ops/wrapper/speculative_round.cpp"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/gguf_expert_cpu.cpp",
+     "src/ops/moe_experts/gguf_expert_cpu_avx2.cpp",
+     "src/ops/moe_experts/moe_experts_bf16.cu",
+     "src/ops/moe_experts/moe_experts_gguf.cu",
+     "src/ops/moe_experts/moe_experts_native.cu",
+     "src/ops/moe_experts/moe_latent_gguf.cu"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_partial.cu"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/fp8.cu",
+     "src/ops/linear_topk/fp8_m64.cu",
+     "src/ops/linear_topk/fp8_m64_unified.cu",
+     "src/ops/linear_topk/fp8_unified.cu",
+     "src/ops/linear_topk/grouped_ksplit_topk.cuh",
+     "src/ops/linear_topk/linear_topk_workspace.h",
+     "src/ops/linear_topk/merge.cu",
+     "src/ops/linear_topk/q4.cu"
+    ],
+    "ops/hyper_connection": [
+     "src/ops/hyper_connection/hyper_connection.cu"
+    ],
+    "ops/kernel": [
+     "src/ops/kernel/add_bias.cuh",
+     "src/ops/kernel/causal_conv1d.cuh",
+     "src/ops/kernel/embed_gather.cuh",
+     "src/ops/kernel/gdn_gating.cuh",
+     "src/ops/kernel/gelu.cuh",
+     "src/ops/kernel/hadamard_producers.cuh",
+     "src/ops/kernel/hadamard_transform.cuh",
+     "src/ops/kernel/l2norm.cuh"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/append/bf16p_launch.cu",
+     "src/ops/kv_cache/append/k8v4_kernel.cuh",
+     "src/ops/kv_cache/append/k8v4_launch.cu",
+     "src/ops/kv_cache/append/kernel.cuh",
+     "src/ops/kv_cache/append/launch.cu",
+     "src/ops/kv_cache/append/nvfp4_kernel.cuh",
+     "src/ops/kv_cache/append/nvfp4_launch.cu",
+     "src/ops/kv_cache/e8_root_codec.cuh"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/add_bias.cu",
+     "src/ops/launcher/argmax.cu",
+     "src/ops/launcher/cast.cu",
+     "src/ops/launcher/causal_conv1d.cu",
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/gdn_gating.cu",
+     "src/ops/launcher/gelu.cu",
+     "src/ops/launcher/l2norm.cu"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_decode.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_plan.cpp"
+    ],
+    "ops/ple_inject": [
+     "src/ops/ple_inject/ngram_rows.cu",
+     "src/ops/ple_inject/ple_inject.cu"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_gemm_mma.cuh",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_kernels.cu",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/dspine": [
+     "src/ops/dspine/dspine_kernels.cu"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/d128.cuh",
+     "src/ops/rmsnorm_rope/d256.cuh",
+     "src/ops/rmsnorm_rope/kernel.cuh"
+    ],
+    "ops/moe_route": [
+     "src/ops/moe_route/moe_route.cu"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.h",
+     "src/calibration/route_catalog.h"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a8.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a8_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_output.cuh",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_a4.cu",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_a4_tma.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_output.cuh",
+     "src/ops/gdn_input_proj/gdn_conv.cuh",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_a4.cu",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_a4_tma.cu",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_output.cuh",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_w4a4.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_a16_gemv.cuh",
+     "src/ops/linear/bf16/bf16_a16_tma_mma.cuh",
+     "src/ops/linear/bf16/bf16_gemm_mma.cuh",
+     "src/ops/linear/bf16/bf16_gemv.cuh",
+     "src/ops/linear/bf16/bf16_launch.cuh",
+     "src/ops/linear/bf16/bf16_mma_common.cuh",
+     "src/ops/linear/bf16/bf16_n256_k5120.cuh",
+     "src/ops/linear/bf16/bf16_schedule.cuh"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_decode.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a8.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a8_unified.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_a4.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_a4_tma.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_w4a4.cu"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/chunked/output.cuh",
+     "src/ops/linear_attention/gated_delta_net/chunked/prepare_wy_wu.cuh",
+     "src/ops/linear_attention/gated_delta_net/chunked/state_passing.cuh",
+     "src/ops/linear_attention/gated_delta_net/common.cuh",
+     "src/ops/linear_attention/gated_delta_net/gated_delta_net.cpp",
+     "src/ops/linear_attention/gated_delta_net/recurrent.cuh",
+     "src/ops/linear_attention/gated_delta_net/two_stage/launch.h",
+     "src/ops/linear_attention/gated_delta_net/two_stage/prepare.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_output.cuh",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_output_unified.cuh",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_a4.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_a4_tma.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_decode.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_epilogue.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/common/bf16_attention.cuh",
+     "src/ops/softmax_attention/common/context_query.cuh",
+     "src/ops/softmax_attention/common/history_rescale.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt_sm75.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/small_t_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_plan.cpp",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t_kernels.cu",
+     "src/ops/sparse_moe/sparse_moe_route.cuh",
+     "src/ops/sparse_moe/streamed_cpu.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/device_profile.h",
+     "src/runtime/engine/model_instance.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/model.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp",
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/kernels.cu",
+     "src/models/inkling2/situ.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.h",
+     "src/models/qwen3_5/load/bindings.h"
+    ],
+    "ops/qsa_indexer": [
+     "src/ops/qsa_indexer/qsa_indexer.cu"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/sampling.cpp",
+     "src/ops/wrapper/sparse_moe.cpp",
+     "src/ops/wrapper/speculative_round.cpp"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/gguf_expert_cpu.cpp",
+     "src/ops/moe_experts/gguf_expert_cpu_avx2.cpp",
+     "src/ops/moe_experts/moe_experts_bf16.cu",
+     "src/ops/moe_experts/moe_experts_gguf.cu",
+     "src/ops/moe_experts/moe_experts_native.cu",
+     "src/ops/moe_experts/moe_latent_gguf.cu"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_partial.cu"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/fp8.cu",
+     "src/ops/linear_topk/fp8_m64.cu",
+     "src/ops/linear_topk/fp8_m64_unified.cu",
+     "src/ops/linear_topk/fp8_unified.cu",
+     "src/ops/linear_topk/grouped_ksplit_topk.cuh",
+     "src/ops/linear_topk/linear_topk_workspace.h",
+     "src/ops/linear_topk/merge.cu",
+     "src/ops/linear_topk/q4.cu"
+    ],
+    "ops/hyper_connection": [
+     "src/ops/hyper_connection/hyper_connection.cu"
+    ],
+    "ops/kernel": [
+     "src/ops/kernel/add_bias.cuh",
+     "src/ops/kernel/causal_conv1d.cuh",
+     "src/ops/kernel/embed_gather.cuh",
+     "src/ops/kernel/gdn_gating.cuh",
+     "src/ops/kernel/gelu.cuh",
+     "src/ops/kernel/hadamard_producers.cuh",
+     "src/ops/kernel/hadamard_transform.cuh",
+     "src/ops/kernel/l2norm.cuh"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/append/bf16p_launch.cu",
+     "src/ops/kv_cache/append/k8v4_kernel.cuh",
+     "src/ops/kv_cache/append/k8v4_launch.cu",
+     "src/ops/kv_cache/append/kernel.cuh",
+     "src/ops/kv_cache/append/launch.cu",
+     "src/ops/kv_cache/append/nvfp4_kernel.cuh",
+     "src/ops/kv_cache/append/nvfp4_launch.cu",
+     "src/ops/kv_cache/e8_root_codec.cuh"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/add_bias.cu",
+     "src/ops/launcher/argmax.cu",
+     "src/ops/launcher/cast.cu",
+     "src/ops/launcher/causal_conv1d.cu",
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/gdn_gating.cu",
+     "src/ops/launcher/gelu.cu",
+     "src/ops/launcher/l2norm.cu"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_decode.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_plan.cpp"
+    ],
+    "ops/ple_inject": [
+     "src/ops/ple_inject/ngram_rows.cu",
+     "src/ops/ple_inject/ple_inject.cu"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_gemm_mma.cuh",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_kernels.cu",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/dspine": [
+     "src/ops/dspine/dspine_kernels.cu"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/d128.cuh",
+     "src/ops/rmsnorm_rope/d256.cuh",
+     "src/ops/rmsnorm_rope/kernel.cuh"
+    ],
+    "ops/moe_route": [
+     "src/ops/moe_route/moe_route.cu"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/linear"
+   ],
+   "deleted_model_includers": [
+    "src/models/deepseek_v41/cpu_experts.cpp",
+    "src/models/deepseek_v41/kernels.cu",
+    "src/models/flint/cpu_experts.cpp",
+    "src/models/flint/kernels.cu",
+    "src/models/gemma4/cpu_experts.cpp",
+    "src/models/gemma4/kernels.cu"
+   ],
+   "verdict": "keep",
+   "cmake": "basic_sources",
+   "bench_refs": [
+    "bench/ops/add_bias_bench.cu",
+    "bench/ops/gelu_bench.cu",
+    "bench/ops/tp_share_linear_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/qwen3_5/test_mlp_a8_decode_wiring.cpp",
+    "tests/models/qwen3_5/test_vision_workspace.cpp",
+    "tests/ops/linear/linear_test_common.h",
+    "tests/ops/linear/test_gguf.cpp",
+    "tests/ops/linear/test_gguf_cooperative.cu",
+    "tests/ops/linear/test_gguf_mmq_store.cu",
+    "tests/ops/linear/test_gguf_vector_rows.cpp",
+    "tests/ops/linear/test_nvfp4_tma_staging_race.cpp",
+    "tests/ops/linear/test_q6_a16.cpp",
+    "tests/ops/linear_add/test_q4_a16.cpp",
+    "tests/ops/linear_swiglu/test_w4_cublas_prefill.cpp",
+    "tests/ops/op_tester.h",
+    "tests/ops/softmax_attention/causal_cache.cpp",
+    "tests/ops/test_fixed_point.cu",
+    "tests/ops/test_gguf_expert_cpu.cpp",
+    "tests/ops/test_gguf_moe_geglu.cpp",
+    "tests/ops/test_mma_fragments.cu",
+    "tests/ops/test_sparse_moe.cpp",
+    "tests/test_device.cu",
+    "tests/test_device_profile.cpp"
+   ]
+  },
+  "context_kv_materialize": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common",
+    "ops/kv_cache",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/context_kv_materialize_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/test_context_kv_materialize.cpp"
+   ]
+  },
+  "dspine": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [],
+   "test_refs": [
+    "tests/ops/test_dspine.cpp"
+   ]
+  },
+  "dynamic_grouped_conv": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "ops/wrapper": [
+     "src/ops/wrapper/dynamic_grouped_conv.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "ops/wrapper": [
+     "src/ops/wrapper/dynamic_grouped_conv.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/dynamic_grouped_conv_prepare_bench.cu",
+    "bench/ops/linear_dynamic_grouped_conv_add_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/test_dflash2_ops.cpp",
+    "tests/ops/test_dynamic_grouped_conv_prepare.cpp",
+    "tests/ops/test_linear_dynamic_grouped_conv_add.cpp"
+   ]
+  },
+  "gdn_gating_proj": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "ops/wrapper": [
+     "src/ops/wrapper/gdn_gating_proj.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "ops/wrapper": [
+     "src/ops/wrapper/gdn_gating_proj.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/gdn_gating_proj_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/test_gdn_gating_proj.cpp"
+   ]
+  },
+  "gdn_input_proj": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/gdn_input_proj.cpp"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ],
+    "ops/linear": [
+     "src/ops/linear/nvfp4/nvfp4_w4a4_tma.cu"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/gdn_input_proj.cpp"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ],
+    "ops/linear": [
+     "src/ops/linear/nvfp4/nvfp4_w4a4_tma.cu"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/gdn_input_proj_bench.cu",
+    "bench/ops/gdn_input_proj_conv_snapshot_bench.cu",
+    "bench/ops/q4_q5_gdn_input_schedule_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/linear/test_nvfp4_int8.cpp",
+    "tests/ops/linear_swiglu/test_q4a8_int.cpp",
+    "tests/ops/linear_swiglu/test_w4_cublas_prefill.cpp",
+    "tests/ops/test_gdn_input_proj.cpp",
+    "tests/ops/test_gdn_input_proj_conv_record.cpp",
+    "tests/ops/test_gdn_input_proj_conv_snapshot.cpp",
+    "tests/ops/test_gdn_input_proj_parts.cpp",
+    "tests/ops/test_gdn_input_small_t.cpp",
+    "tests/ops/test_gdn_projected_conv.cpp",
+    "tests/ops/test_gdn_replay_fold.cpp",
+    "tests/ops/test_nvfp4_int8_real.cpp"
+   ]
+  },
+  "hyper_connection": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [
+    "bench/ops/hyper_connection_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_dflash2_ops.cpp",
+    "tests/ops/test_hyper_connection.cpp"
+   ]
+  },
+  "kernel": {
+   "in_inkling_closure": true,
+   "closure_chain": [
+    "src/models/inkling2/kv_codec.cuh",
+    "src/ops/kv_cache/row128_codec.cuh",
+    "src/ops/kv_cache/kv_row_codec.cuh",
+    "src/ops/kv_cache/e8_root_codec.cuh",
+    "src/ops/kernel/paged_kv_address.cuh"
+   ],
+   "kept_includers_A": {
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_decode.cu",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_fused_rmsnorm_w4a4.cu"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/add_bias.cu",
+     "src/ops/launcher/argmax.cu",
+     "src/ops/launcher/cast.cu",
+     "src/ops/launcher/causal_conv1d.cu",
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/gdn_gating.cu",
+     "src/ops/launcher/gelu.cu",
+     "src/ops/launcher/hadamard_transform.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/nvfp4/nvfp4_int8_fused_norm_quant.cuh"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/d256.cuh",
+     "src/ops/rmsnorm_rope/kernel.cuh"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path.cu"
+    ],
+    "ops/dspine": [
+     "src/ops/dspine/dspine_kernels.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/append/bf16p_launch.cu",
+     "src/ops/kv_cache/append/k8v4_kernel.cuh",
+     "src/ops/kv_cache/append/kernel.cuh",
+     "src/ops/kv_cache/append/nvfp4_kernel.cuh",
+     "src/ops/kv_cache/bf16p_codec.cuh",
+     "src/ops/kv_cache/e8_root_codec.cuh",
+     "src/ops/kv_cache/fp8_e4m3_row_codec.cuh",
+     "src/ops/kv_cache/int8_g64_codec.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt_fast.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/prompt_common.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/prompt_metadata.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/sm70/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/small_t.cuh"
+    ]
+   },
+   "kept_includers_B": {
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_decode.cu",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_fused_rmsnorm_w4a4.cu"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/add_bias.cu",
+     "src/ops/launcher/argmax.cu",
+     "src/ops/launcher/cast.cu",
+     "src/ops/launcher/causal_conv1d.cu",
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/gdn_gating.cu",
+     "src/ops/launcher/gelu.cu",
+     "src/ops/launcher/hadamard_transform.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/nvfp4/nvfp4_int8_fused_norm_quant.cuh"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/d256.cuh",
+     "src/ops/rmsnorm_rope/kernel.cuh"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path.cu"
+    ],
+    "ops/dspine": [
+     "src/ops/dspine/dspine_kernels.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/append/bf16p_launch.cu",
+     "src/ops/kv_cache/append/k8v4_kernel.cuh",
+     "src/ops/kv_cache/append/kernel.cuh",
+     "src/ops/kv_cache/append/nvfp4_kernel.cuh",
+     "src/ops/kv_cache/bf16p_codec.cuh",
+     "src/ops/kv_cache/e8_root_codec.cuh",
+     "src/ops/kv_cache/fp8_e4m3_row_codec.cuh",
+     "src/ops/kv_cache/int8_g64_codec.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt_fast.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/prompt_common.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/prompt_metadata.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/sm70/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/small_t.cuh"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "none",
+   "bench_refs": [
+    "bench/ops/rope_bench.cu"
+   ],
+   "test_refs": []
+  },
+  "kv_cache": {
+   "in_inkling_closure": true,
+   "closure_chain": [
+    "src/models/inkling2/kv_codec.cuh",
+    "src/ops/kv_cache/row128_codec.cuh",
+    "src/ops/kv_cache/kv_row_codec.cuh",
+    "src/ops/kv_cache/e8_root_codec.cuh"
+   ],
+   "kept_includers_A": {
+    "models/inkling2": [
+     "src/models/inkling2/kv_codec.cuh",
+     "src/models/inkling2/kv_format.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/state/decoder_state.cpp"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/context_kv_materialize.cpp",
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/small_t.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt_fast.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/small_t.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/small_t_launch.cuh"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ]
+   },
+   "kept_includers_B": {
+    "models/inkling2": [
+     "src/models/inkling2/kv_codec.cuh",
+     "src/models/inkling2/kv_format.h"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/small_t.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt_fast.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/small_t.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/small_t_launch.cuh"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/context_kv_materialize.cpp",
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [
+    "src/models/flint/executor.cpp",
+    "src/models/flint/kernels.cu",
+    "src/models/flint/kv_format.h",
+    "src/models/gemma4/kv_codec.cuh",
+    "src/models/gemma4/kv_format.h"
+   ],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [],
+   "test_refs": [
+    "tests/models/flint/test_kv_planes.cpp",
+    "tests/models/gemma4/test_kv.cpp",
+    "tests/models/inkling2/test_kv_planes.cpp",
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/kv_bf16p_host.h",
+    "tests/ops/kv_cache_e8_root_host.h",
+    "tests/ops/kv_cache_lloyd4_oracle.h",
+    "tests/ops/kv_row128_hadamard_oracle.h",
+    "tests/ops/softmax_attention/causal_cache.cpp",
+    "tests/ops/test_e8_root_decode.cu",
+    "tests/ops/test_kv_bf16p.cpp",
+    "tests/ops/test_kv_cache_append.cpp",
+    "tests/ops/test_kv_plane_types.cpp",
+    "tests/ops/test_kv_stream.cpp",
+    "tests/ops/test_sparse_attention.cpp"
+   ]
+  },
+  "kv_stream": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [],
+   "test_refs": [
+    "tests/ops/test_kv_stream.cpp"
+   ]
+  },
+  "launcher": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "ops/wrapper": [
+     "src/ops/wrapper/add_bias.cpp",
+     "src/ops/wrapper/argmax.cpp",
+     "src/ops/wrapper/cast.cpp",
+     "src/ops/wrapper/causal_conv1d_silu.cpp",
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/gdn_gating.cpp",
+     "src/ops/wrapper/gelu.cpp",
+     "src/ops/wrapper/hadamard_transform.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "ops/wrapper": [
+     "src/ops/wrapper/add_bias.cpp",
+     "src/ops/wrapper/argmax.cpp",
+     "src/ops/wrapper/cast.cpp",
+     "src/ops/wrapper/causal_conv1d_silu.cpp",
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/gdn_gating.cpp",
+     "src/ops/wrapper/gelu.cpp",
+     "src/ops/wrapper/hadamard_transform.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "basic_sources",
+   "bench_refs": [
+    "bench/ops/position_bench.cu",
+    "bench/ops/sigmoid_mul_bench.cu"
+   ],
+   "test_refs": []
+  },
+  "linear": {
+   "in_inkling_closure": true,
+   "closure_chain": [
+    "src/models/inkling2/cpu_experts.cpp",
+    "src/ops/linear/gguf/ggml_bridge.h"
+   ],
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu",
+     "src/calibration/route_catalog.cpp"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_decode.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_decode_unified.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma_unified.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan.cpp",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_small_t.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_small_t_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm.cu"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_materialized.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_decode.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_decode_unified.cu"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_decode.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_decode_unified.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma_unified.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan.cpp",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t_unified.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a16.cu"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cuh",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_splitk.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_splitk_unified.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a16.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_output_unified.cuh",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan.cpp",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan_unified.cpp"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/fp8.cu",
+     "src/ops/linear_topk/fp8_m64.cu",
+     "src/ops/linear_topk/fp8_m64_unified.cu",
+     "src/ops/linear_topk/fp8_unified.cu",
+     "src/ops/linear_topk/linear_topk.cpp",
+     "src/ops/linear_topk/q4.cu",
+     "src/ops/linear_topk/q4_unified.cu",
+     "src/ops/linear_topk/q8.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp",
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/kernels.cu",
+     "src/models/inkling2/vision.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_add.cpp",
+     "src/ops/wrapper/linear_swiglu.cpp",
+     "src/ops/wrapper/sparse_moe.cpp"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/moe_experts_gguf.cu",
+     "src/ops/moe_experts/moe_latent_gguf.cu"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/nvfp4_group16_codec.cuh"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu"
+    ],
+    "ops/common": [
+     "src/ops/common/rowsplit_grouped_mma.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/sm70/small_t_common.cuh"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.cu",
+     "src/calibration/route_catalog.cpp"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_decode.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_decode_unified.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma_unified.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan.cpp",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_small_t.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_small_t_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm.cu"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_materialized.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_decode.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_decode_unified.cu"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_decode.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_decode_unified.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma_unified.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan.cpp",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t_unified.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a16.cu"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cuh",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_splitk.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_splitk_unified.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a16.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_output_unified.cuh",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan.cpp",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan_unified.cpp"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/fp8.cu",
+     "src/ops/linear_topk/fp8_m64.cu",
+     "src/ops/linear_topk/fp8_m64_unified.cu",
+     "src/ops/linear_topk/fp8_unified.cu",
+     "src/ops/linear_topk/linear_topk.cpp",
+     "src/ops/linear_topk/q4.cu",
+     "src/ops/linear_topk/q4_unified.cu",
+     "src/ops/linear_topk/q8.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp",
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/kernels.cu",
+     "src/models/inkling2/vision.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_add.cpp",
+     "src/ops/wrapper/linear_swiglu.cpp",
+     "src/ops/wrapper/sparse_moe.cpp"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/moe_experts_gguf.cu",
+     "src/ops/moe_experts/moe_latent_gguf.cu"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/nvfp4_group16_codec.cuh"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu"
+    ],
+    "ops/common": [
+     "src/ops/common/rowsplit_grouped_mma.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/sm70/small_t_common.cuh"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/gdn_input_proj",
+    "ops/kernel",
+    "ops/linear_add"
+   ],
+   "deleted_model_includers": [
+    "src/models/deepseek_v41/cpu_experts.cpp",
+    "src/models/deepseek_v41/executor.cpp",
+    "src/models/flint/cpu_experts.cpp",
+    "src/models/flint/executor.cpp",
+    "src/models/gemma4/cpu_experts.cpp",
+    "src/models/gemma4/executor.cpp",
+    "src/models/qwen4_exp/executor.cpp"
+   ],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/gguf_moe_matrix_bench.cu",
+    "bench/ops/linear_bench.cu",
+    "bench/ops/linear_schedule_bench.cu",
+    "bench/ops/tp_share_linear_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/deepseek_v41/test_kernels.cpp",
+    "tests/models/dspine/runtime_driver.cpp",
+    "tests/models/inkling2/test_kernels.cpp",
+    "tests/models/qwen3_5/test_mlp_a8_decode_wiring.cpp",
+    "tests/models/qwen3_5/test_vision_workspace.cpp",
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/models/test_divided_head.cu",
+    "tests/ops/linear/linear_test_common.cpp",
+    "tests/ops/linear/linear_test_common.h",
+    "tests/ops/linear/test_bf16_a16.cpp",
+    "tests/ops/linear/test_capture_first_use.cpp",
+    "tests/ops/linear/test_fp8_a16.cpp",
+    "tests/ops/linear/test_fp8_a8.cpp",
+    "tests/ops/linear/test_gguf.cpp",
+    "tests/ops/linear/test_gguf_cooperative.cu",
+    "tests/ops/linear/test_gguf_mmq_limits.cpp",
+    "tests/ops/linear/test_gguf_mmq_store.cu",
+    "tests/ops/linear/test_gguf_moe_iq1m.cpp",
+    "tests/ops/linear/test_gguf_vector_rows.cpp",
+    "tests/ops/linear/test_nvfp4_a16.cpp",
+    "tests/ops/linear/test_nvfp4_a4.cpp",
+    "tests/ops/linear/test_nvfp4_int8.cpp",
+    "tests/ops/linear/test_nvfp4_int8_fused_norm.cpp",
+    "tests/ops/linear/test_nvfp4_tma_staging_race.cpp",
+    "tests/ops/linear/test_q4_a16.cpp",
+    "tests/ops/linear/test_q5_a16.cpp",
+    "tests/ops/linear/test_q6_a16.cpp",
+    "tests/ops/linear/test_q8_a16.cpp",
+    "tests/ops/linear/test_rowsplit_runtime_shape.cpp",
+    "tests/ops/linear/test_stq.cpp",
+    "tests/ops/linear/test_t2_a16.cpp",
+    "tests/ops/linear/test_t2_a8.cpp",
+    "tests/ops/linear/test_tma_shared_card.cpp",
+    "tests/ops/linear_add/linear_add_test_common.cpp",
+    "tests/ops/linear_add/test_bf16_a16.cpp",
+    "tests/ops/linear_add/test_fp8.cpp",
+    "tests/ops/linear_add/test_nvfp4.cpp",
+    "tests/ops/linear_add/test_q4_a16.cpp",
+    "tests/ops/linear_add/test_q5_a16.cpp",
+    "tests/ops/linear_add/test_q5_small_t.cpp",
+    "tests/ops/linear_add/test_q8_a16.cpp",
+    "tests/ops/linear_pair/linear_pair_test_common.cpp",
+    "tests/ops/linear_pair/test_q8_a16.cpp",
+    "tests/ops/linear_swiglu/linear_swiglu_test_common.cpp",
+    "tests/ops/linear_swiglu/test_fp8.cpp",
+    "tests/ops/linear_swiglu/test_nvfp4.cpp",
+    "tests/ops/linear_swiglu/test_pair_rowsplit.cpp",
+    "tests/ops/linear_swiglu/test_q4_a16.cpp",
+    "tests/ops/linear_swiglu/test_q4_a8int.cpp",
+    "tests/ops/linear_swiglu/test_q4a8_int.cpp",
+    "tests/ops/linear_swiglu/test_q8_a16.cpp",
+    "tests/ops/linear_swiglu/test_t2_a8int.cpp",
+    "tests/ops/linear_swiglu/test_w4_cublas_prefill.cpp",
+    "tests/ops/op_check.h",
+    "tests/ops/op_tester.h",
+    "tests/ops/test_attn_input_proj.cpp",
+    "tests/ops/test_gdn_input_proj_conv_snapshot.cpp",
+    "tests/ops/test_gguf_flash_attention.cpp",
+    "tests/ops/test_gguf_moe_geglu.cpp",
+    "tests/ops/test_linear_topk.cu",
+    "tests/ops/test_moe_experts_gguf.cpp",
+    "tests/ops/test_nvfp4_int8_real.cpp",
+    "tests/ops/test_route_coverage.cpp",
+    "tests/ops/test_vocabulary_transcode.cpp",
+    "tests/test_device_profile.cpp"
+   ]
+  },
+  "linear_add": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/linear_add.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ],
+    "ops/linear": [
+     "src/ops/linear/nvfp4/nvfp4_w4a4_tma.cu"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/linear_add.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ],
+    "ops/linear": [
+     "src/ops/linear/nvfp4/nvfp4_w4a4_tma.cu"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/a8_prefill_schedule_bench.cu",
+    "bench/ops/bf16_linear_add_bench.cu",
+    "bench/ops/dense_linear_add_schedule_bench.cu",
+    "bench/ops/fp8_linear_add_bench.cu",
+    "bench/ops/nvfp4_linear_add_bench.cu",
+    "bench/ops/q5_linear_add_bench.cu",
+    "bench/ops/q5_linear_add_schedule_bench.cu",
+    "bench/ops/q8_linear_add_bench.cu",
+    "bench/ops/w4_cublas_prefill_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/linear/test_gguf.cpp",
+    "tests/ops/linear/test_nvfp4_int8.cpp",
+    "tests/ops/linear_add/linear_add_test_common.cpp",
+    "tests/ops/linear_add/test_bf16_a16.cpp",
+    "tests/ops/linear_add/test_fp8.cpp",
+    "tests/ops/linear_add/test_nvfp4.cpp",
+    "tests/ops/linear_add/test_q4_a16.cpp",
+    "tests/ops/linear_add/test_q5_a16.cpp",
+    "tests/ops/linear_add/test_q5_small_t.cpp",
+    "tests/ops/linear_add/test_q8_a16.cpp",
+    "tests/ops/linear_swiglu/test_w4_cublas_prefill.cpp",
+    "tests/ops/test_nvfp4_int8_real.cpp",
+    "tests/ops/test_route_coverage.cpp"
+   ]
+  },
+  "linear_attention": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/gated_delta_net_bench.cu"
+   ],
+   "test_refs": []
+  },
+  "linear_pair": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "ops/wrapper": [
+     "src/ops/wrapper/linear_pair.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "ops/wrapper": [
+     "src/ops/wrapper/linear_pair.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/linear_pair_bench.cu",
+    "bench/ops/q8_pair_schedule_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/linear_pair/linear_pair_test_common.cpp",
+    "tests/ops/linear_pair/test_q8_a16.cpp",
+    "tests/ops/test_route_coverage.cpp"
+   ]
+  },
+  "linear_swiglu": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_add.cpp",
+     "src/ops/wrapper/linear_swiglu.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "ops/nvfp4_sm86_stubs.cpp": [
+     "src/ops/nvfp4_sm86_stubs.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_add.cpp",
+     "src/ops/wrapper/linear_swiglu.cpp"
+    ],
+    "ops/fp8_sm86_stubs.cpp": [
+     "src/ops/fp8_sm86_stubs.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/a8_prefill_schedule_bench.cu",
+    "bench/ops/fp8_linear_swiglu_bench.cu",
+    "bench/ops/nvfp4_linear_swiglu_bench.cu",
+    "bench/ops/q4_linear_swiglu_bench.cu",
+    "bench/ops/q4_linear_swiglu_schedule_bench.cu",
+    "bench/ops/q8_dflash2_schedule_bench.cu",
+    "bench/ops/q8_linear_swiglu_bench.cu",
+    "bench/ops/w4_cublas_prefill_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/qwen3_5/test_mlp_a8_decode_wiring.cpp",
+    "tests/ops/linear/test_gguf.cpp",
+    "tests/ops/linear/test_nvfp4_int8.cpp",
+    "tests/ops/linear/test_nvfp4_int8_fused_norm.cpp",
+    "tests/ops/linear/test_nvfp4_tma_staging_race.cpp",
+    "tests/ops/linear_swiglu/linear_swiglu_test_common.cpp",
+    "tests/ops/linear_swiglu/test_fp8.cpp",
+    "tests/ops/linear_swiglu/test_nvfp4.cpp",
+    "tests/ops/linear_swiglu/test_pair_rowsplit.cpp",
+    "tests/ops/linear_swiglu/test_q4_a16.cpp",
+    "tests/ops/linear_swiglu/test_q4_a8int.cpp",
+    "tests/ops/linear_swiglu/test_q4a8_int.cpp",
+    "tests/ops/linear_swiglu/test_q8_a16.cpp",
+    "tests/ops/linear_swiglu/test_t2_a8int.cpp",
+    "tests/ops/linear_swiglu/test_w4_cublas_prefill.cpp",
+    "tests/ops/test_route_coverage.cpp"
+   ]
+  },
+  "linear_topk": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/linear_topk_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/test_linear_topk.cu"
+   ]
+  },
+  "moe_experts": {
+   "in_inkling_closure": true,
+   "closure_chain": [
+    "src/models/inkling2/cpu_experts.h",
+    "src/ops/moe_experts/gguf_expert_cpu.h"
+   ],
+   "kept_includers_A": {
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.h"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/streamed_cpu.h"
+    ]
+   },
+   "kept_includers_B": {
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.h"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/streamed_cpu.h"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [
+    "src/models/deepseek_v41/cpu_experts.h",
+    "src/models/flint/cpu_experts.h",
+    "src/models/gemma4/cpu_experts.h",
+    "src/models/qwen4_exp/expert_misses.cu"
+   ],
+   "verdict": "keep",
+   "cmake": "basic_sources",
+   "bench_refs": [
+    "bench/ops/gguf_cpu_rows_bench.cpp",
+    "bench/ops/q2_gpu_probe.cpp"
+   ],
+   "test_refs": [
+    "tests/models/deepseek_v41/test_kernels.cpp",
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/linear/test_gguf_vector_rows.cpp",
+    "tests/ops/test_gguf_expert_cpu.cpp",
+    "tests/ops/test_moe_experts.cpp",
+    "tests/ops/test_moe_experts_gguf.cpp",
+    "tests/ops/test_moe_experts_native.cpp",
+    "tests/ops/test_moe_latent_gguf.cpp"
+   ]
+  },
+  "moe_route": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [],
+   "test_refs": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_moe_route.cpp"
+   ]
+  },
+  "ple_inject": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [],
+   "test_refs": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_ple_inject.cpp"
+   ]
+  },
+  "qsa_indexer": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [
+    "bench/ops/qsa_indexer_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_qsa_indexer.cpp"
+   ]
+  },
+  "rmsnorm_rope": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/rmsnorm_rope_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_rmsnorm_rope.cpp"
+   ]
+  },
+  "softmax_attention": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu",
+     "src/calibration/route_catalog.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "calibration": [
+     "src/calibration/device_calibration.cu",
+     "src/calibration/route_catalog.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/kernel",
+    "ops/kv_cache",
+    "ops/linear"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/causal_softmax_attention_bench.cu",
+    "bench/ops/context_softmax_attention_bench.cu",
+    "bench/ops/packed_softmax_attention_bench.cu",
+    "bench/ops/sliding_window_attention_bench.cu"
+   ],
+   "test_refs": [
+    "tests/models/qwen3_5/test_mtp_graph_profiles.cpp",
+    "tests/models/qwen3_5/test_ngram_graph_planning.cpp",
+    "tests/ops/softmax_attention/causal_cache.cpp",
+    "tests/ops/softmax_attention/context.cpp",
+    "tests/ops/softmax_attention/plain_and_packed.cpp",
+    "tests/ops/test_kv_bf16p.cpp",
+    "tests/ops/test_sliding_window_attention.cpp",
+    "tests/test_tool_call_parser.cpp"
+   ]
+  },
+  "sparse_attention": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/common",
+    "ops/kv_cache"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [],
+   "test_refs": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_kv_stream.cpp",
+    "tests/ops/test_sparse_attention.cpp"
+   ]
+  },
+  "sparse_moe": {
+   "in_inkling_closure": true,
+   "closure_chain": [
+    "src/models/qwen3_5/execution/expert_runtime.h",
+    "src/ops/sparse_moe/streamed_cpu.h"
+   ],
+   "kept_includers_A": {
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/expert_runtime.cpp",
+     "src/models/qwen3_5/execution/expert_runtime.h",
+     "src/models/qwen3_5/execution/ffn.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/sparse_moe.cpp"
+    ]
+   },
+   "kept_includers_B": {
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/expert_runtime.h"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/sparse_moe.cpp"
+    ]
+   },
+   "needed_after_four_models_removed": true,
+   "needed_if_qwen35_also_trimmed": true,
+   "ops_deps": [
+    "ops/common",
+    "ops/linear",
+    "ops/moe_experts"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "keep",
+   "cmake": "sources.cmake",
+   "bench_refs": [
+    "bench/ops/sparse_moe_bench.cu"
+   ],
+   "test_refs": [
+    "tests/ops/test_sparse_moe.cpp",
+    "tests/ops/test_sparse_moe_route_network.cu",
+    "tests/ops/test_stream_cpu.cpp",
+    "tests/test_sparse_moe_candidates.cpp"
+   ]
+  },
+  "wrapper": {
+   "in_inkling_closure": false,
+   "closure_chain": null,
+   "kept_includers_A": {},
+   "kept_includers_B": {},
+   "needed_after_four_models_removed": false,
+   "needed_if_qwen35_also_trimmed": false,
+   "ops_deps": [
+    "ops/attn_input_proj",
+    "ops/candidate_selector",
+    "ops/common",
+    "ops/dynamic_grouped_conv",
+    "ops/gdn_gating_proj",
+    "ops/gdn_input_proj",
+    "ops/launcher",
+    "ops/linear",
+    "ops/linear_add",
+    "ops/linear_pair",
+    "ops/linear_swiglu",
+    "ops/sparse_moe"
+   ],
+   "deleted_model_includers": [],
+   "verdict": "candidate-delete",
+   "cmake": "basic_sources",
+   "bench_refs": [],
+   "test_refs": []
+  }
+ },
+ "core": {
+  "src/core/arena.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.h"
+    ],
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/arena.cu",
+     "src/core/evictable_kv_pool.h",
+     "src/core/evictable_weight_pool.h",
+     "src/core/host_kv_arena.h",
+     "src/core/layout.h",
+     "src/core/paged_kv_cache.h"
+    ],
+    "models/dspine": [
+     "src/models/dspine/drafter.h",
+     "src/models/dspine/runtime.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/vision.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/rotation.h",
+     "src/models/qwen3_5/execution/text.h",
+     "src/models/qwen3_5/execution/vision.h",
+     "src/models/qwen3_5/execution/vision_overlay.h",
+     "src/models/qwen3_5/program/context.h",
+     "src/models/qwen3_5/program/program_impl.h"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_plan.h",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_plan_unified.h",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_int8.cu",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_plan.h",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_plan_unified.h",
+     "src/ops/attn_input_proj/q4_q5/q4_q5_attn_input_plan.h"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path_plan.h"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_plan.h",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_plan.h"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_plan.h"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_plan.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_plan_unified.h",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_int8.cu",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_plan.h"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/logprob_topk.h"
+    ],
+    "ops/linear": [
+     "src/ops/linear/fp8/fp8_a8_plan.h",
+     "src/ops/linear/fp8/fp8_dispatch.h",
+     "src/ops/linear/gguf/gguf_linear.h",
+     "src/ops/linear/nvfp4/nvfp4_a4_plan.h",
+     "src/ops/linear/nvfp4/nvfp4_dispatch.h",
+     "src/ops/linear/nvfp4/nvfp4_dispatch_unified.h"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/fp8/fp8_linear_add_plan.h",
+     "src/ops/linear_add/fp8/fp8_linear_add_plan_unified.h",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_int8.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_plan.h",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_plan_unified.h",
+     "src/ops/linear_add/q5/q5_linear_add_plan.h"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan.h",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan_unified.h",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_int8_grouped.cuh",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan.h",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan_unified.h",
+     "src/ops/linear_swiglu/q4/q4_linear_swiglu_kernels.h"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt_fast.cu",
+     "src/ops/softmax_attention/dense/causal_cache/prompt.cpp"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode.h",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill.h",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t.h"
+    ],
+    "runtime": [
+     "src/runtime/engine/inkling2_core.cpp",
+     "src/runtime/engine/model_instance.cpp"
+    ],
+    "include": [
+     "include/ninfer/ops/candidate_selector.h",
+     "include/ninfer/ops/context_kv_materialize.h",
+     "include/ninfer/ops/dspine.h",
+     "include/ninfer/ops/dynamic_grouped_conv.h",
+     "include/ninfer/ops/gated_delta_net.h",
+     "include/ninfer/ops/gdn_gating_proj.h"
+    ],
+    "other": [
+     "tools/t2_a8_tile_probe.cu",
+     "tools/t2_cublas_probe.cu"
+    ]
+   }
+  },
+  "src/core/cpu_spin_pool.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/cpu_spin_pool.cpp",
+     "src/core/expert_delivery.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/streamed_cpu.cpp"
+    ]
+   }
+  },
+  "src/core/cuda_host_handshake.cuh": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/cuda_host_handshake.cu",
+     "src/core/expert_delivery.cu"
+    ]
+   }
+  },
+  "src/core/cuda_host_handshake.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/cuda_host_handshake.cu",
+     "src/core/expert_delivery.cu"
+    ]
+   }
+  },
+  "src/core/cyclic_kv_cache.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/cyclic_kv_cache.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/drafter.h",
+     "src/models/dspine/runtime.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/planning/startup.h",
+     "src/models/qwen3_5/program/storage/draft_context.h",
+     "src/models/qwen3_5/state/state_image.h"
+    ],
+    "include": [
+     "include/ninfer/ops/context_kv_materialize.h",
+     "include/ninfer/ops/kv_cache_append.h",
+     "include/ninfer/ops/sliding_window_attention.h"
+    ]
+   }
+  },
+  "src/core/decode_graph.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/decode_graph.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/context.h",
+     "src/models/qwen3_5/program/program_impl.h"
+    ]
+   }
+  },
+  "src/core/device.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.h"
+    ],
+    "core": [
+     "src/core/cuda_host_handshake.h",
+     "src/core/device.cu",
+     "src/core/device_snapshot.h",
+     "src/core/device_wait.cu",
+     "src/core/evictable_kv_pool.h",
+     "src/core/evictable_weight_pool.h"
+    ],
+    "models/(root)": [
+     "src/models/divided_head.h"
+    ],
+    "models/dspine": [
+     "src/models/dspine/model.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.h",
+     "src/models/inkling2/model.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/auxiliary_replicas.h",
+     "src/models/qwen3_5/execution/stage_runtime.h",
+     "src/models/qwen3_5/execution/text.h",
+     "src/models/qwen3_5/execution/vision.cpp",
+     "src/models/qwen3_5/execution/vision.h",
+     "src/models/qwen3_5/execution/vision_overlay.h"
+    ],
+    "runtime": [
+     "src/runtime/engine/causal_score_core.h",
+     "src/runtime/engine/engine.cpp",
+     "src/runtime/engine/engine_core.h",
+     "src/runtime/engine/inkling2_core.h"
+    ],
+    "other": [
+     "tools/multi_gpu_probe.cu",
+     "tools/tp_exchange_bench.cu"
+    ]
+   }
+  },
+  "src/core/device_buffer.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/arena.cu",
+     "src/core/expert_delivery.cu",
+     "src/core/expert_parallel.cpp",
+     "src/core/expert_parallel.h"
+    ],
+    "models/(root)": [
+     "src/models/divided_head.cpp",
+     "src/models/divided_head.h"
+    ],
+    "models/dspine": [
+     "src/models/dspine/runtime.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/vision.cpp",
+     "src/models/inkling2/vision.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/auxiliary_replicas.cpp",
+     "src/models/qwen3_5/auxiliary_replicas.h",
+     "src/models/qwen3_5/program/graft_injection.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/inkling2_core.cpp"
+    ]
+   }
+  },
+  "src/core/device_launch.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/cyclic_kv_cache.cpp",
+     "src/core/decode_graph.cpp",
+     "src/core/device.h",
+     "src/core/device_launch.cpp",
+     "src/core/growable_region.cu",
+     "src/core/linear_attention_state.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/drafter.cpp",
+     "src/models/dspine/runtime.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/kernels.cu",
+     "src/models/inkling2/vision.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/gdn.h",
+     "src/models/qwen3_5/execution/visual_scatter.cpp",
+     "src/models/qwen3_5/program/decode.cpp",
+     "src/models/qwen3_5/program/prefix/hybrid_program.cpp",
+     "src/models/qwen3_5/program/storage/context.cpp",
+     "src/models/qwen3_5/program/structured_round.cpp"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_decode.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_small_t.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_small_t_unified.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm.cu",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_a16_gemm_unified.cu"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path.cu",
+     "src/ops/candidate_selector/topk/candidate_topk.cu"
+    ],
+    "ops/common": [
+     "src/ops/common/rowsplit_a8_mma.cuh"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/dspine": [
+     "src/ops/dspine/dspine_kernels.cu"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_partial.cu",
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_reduce.cu",
+     "src/ops/dynamic_grouped_conv/projected/dynamic_grouped_conv_projected.cu",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_materialized.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_kernels.cu",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_plan.h",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_a8.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_decode.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_decode_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_matrix.cu"
+    ],
+    "ops/hyper_connection": [
+     "src/ops/hyper_connection/hyper_connection.cu"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/append/bf16p_launch.cu",
+     "src/ops/kv_cache/append/k8v4_launch.cu",
+     "src/ops/kv_cache/append/launch.cu",
+     "src/ops/kv_cache/append/nvfp4_launch.cu"
+    ],
+    "ops/kv_stream": [
+     "src/ops/kv_stream/kv_stream.cu"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/add_bias.cu",
+     "src/ops/launcher/argmax.cu",
+     "src/ops/launcher/cast.cu",
+     "src/ops/launcher/causal_conv1d.cu",
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/gdn_gating.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_gemm_mma.cuh",
+     "src/ops/linear/bf16/bf16_general.cu",
+     "src/ops/linear/bf16/bf16_launch.cuh",
+     "src/ops/linear/bf16/bf16_mma_common.cuh",
+     "src/ops/linear/bf16/bf16_template_launch.cuh",
+     "src/ops/linear/bf16/shapes/n256_k5120.cu"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_decode.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_small_t_unified.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a16.cu",
+     "src/ops/linear_add/fp8/fp8_linear_add_a8.cu"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/chunked/launch.cu",
+     "src/ops/linear_attention/gated_delta_net/gated_delta_net.cpp",
+     "src/ops/linear_attention/gated_delta_net/recurrent.cu",
+     "src/ops/linear_attention/gated_delta_net/state_convert.cu",
+     "src/ops/linear_attention/gated_delta_net/two_stage/prepare.cu",
+     "src/ops/linear_attention/gated_delta_net/two_stage/recurrence.cu"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_decode.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_splitk.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a16.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_small_t.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_a16_mma.cu"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/fp8.cu",
+     "src/ops/linear_topk/fp8_m64.cu",
+     "src/ops/linear_topk/fp8_m64_unified.cu",
+     "src/ops/linear_topk/fp8_unified.cu",
+     "src/ops/linear_topk/merge.cu",
+     "src/ops/linear_topk/q4.cu"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/moe_expert_prefetch.cu",
+     "src/ops/moe_experts/moe_experts_bf16.cu",
+     "src/ops/moe_experts/moe_experts_gguf.cu",
+     "src/ops/moe_experts/moe_experts_native.cu",
+     "src/ops/moe_experts/moe_latent_gguf.cu"
+    ],
+    "ops/moe_route": [
+     "src/ops/moe_route/moe_route.cu"
+    ],
+    "ops/ple_inject": [
+     "src/ops/ple_inject/ngram_rows.cu",
+     "src/ops/ple_inject/ple_inject.cu"
+    ],
+    "ops/qsa_indexer": [
+     "src/ops/qsa_indexer/qsa_indexer.cu"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/launch.cu"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/bf16/prompt_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/small_t_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/bf16/small_t_sm70_launch.cuh",
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/small_t_launch.cuh"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t_kernels.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/scatter.cpp"
+    ],
+    "include": [
+     "include/ninfer/ops/gdn_gating_proj.h"
+    ],
+    "other": [
+     "apps/calibrate/main.cpp"
+    ]
+   }
+  },
+  "src/core/device_snapshot.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/device_snapshot.cu"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/program.h",
+     "src/models/qwen3_5/program/program_impl.h"
+    ],
+    "runtime": [
+     "src/runtime/engine/engine_core.h",
+     "src/runtime/engine/model_instance.h"
+    ]
+   }
+  },
+  "src/core/device_wait.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.cpp"
+    ],
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/arena.cu",
+     "src/core/cuda_host_handshake.cu",
+     "src/core/decode_graph.cpp",
+     "src/core/device.cu",
+     "src/core/device_snapshot.cu",
+     "src/core/device_wait.cu"
+    ],
+    "models/(root)": [
+     "src/models/divided_head.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/runtime.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/auxiliary_replicas.cpp",
+     "src/models/qwen3_5/execution/vision_overlay.cpp",
+     "src/models/qwen3_5/program/prefix/hybrid_cache.cpp",
+     "src/models/qwen3_5/program/prefix/hybrid_program.cpp",
+     "src/models/qwen3_5/program/program_impl.cpp",
+     "src/models/qwen3_5/program/residency.cpp"
+    ],
+    "ops/kv_stream": [
+     "src/ops/kv_stream/kv_stream.cu"
+    ],
+    "runtime": [
+     "src/runtime/engine/bad_words_rewind.h",
+     "src/runtime/engine/causal_score_core.h",
+     "src/runtime/engine/engine_core.h",
+     "src/runtime/engine/inkling2_core.cpp"
+    ]
+   }
+  },
+  "src/core/direct_storage_reader.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/direct_storage_reader.cpp",
+     "src/core/disk_kv_bridge.h"
+    ]
+   }
+  },
+  "src/core/disk_kv_bridge.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/disk_kv_bridge.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/program_impl.h"
+    ]
+   }
+  },
+  "src/core/disk_kv_store.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/disk_kv_bridge.h",
+     "src/core/disk_kv_store.cpp"
+    ]
+   }
+  },
+  "src/core/dtype.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/arena.h",
+     "src/core/dtype.cpp",
+     "src/core/host_kv_arena.cpp",
+     "src/core/paged_kv_storage.h",
+     "src/core/tensor.h",
+     "src/core/weight.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.cpp",
+     "src/models/qwen3_5/program/planning/startup.h"
+    ],
+    "ops/kv_cache": [
+     "src/ops/kv_cache/d256_profile.h",
+     "src/ops/kv_cache/plane_types.h"
+    ],
+    "other": [
+     "tools/t2_a8_tile_probe.cu",
+     "tools/t2_cublas_probe.cu"
+    ]
+   }
+  },
+  "src/core/evictable_kv_pool.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/evictable_kv_pool.cu",
+     "src/core/kv_expert_loan.h",
+     "src/core/kv_loan.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/vision_overlay.h",
+     "src/models/qwen3_5/program/program_impl.cpp"
+    ]
+   }
+  },
+  "src/core/evictable_weight_pool.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.h"
+    ],
+    "core": [
+     "src/core/evictable_weight_pool.cu"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/vision_overlay.h",
+     "src/models/qwen3_5/load.cpp"
+    ]
+   }
+  },
+  "src/core/expert_delivery.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.h",
+     "src/models/inkling2/model.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/expert_sources.h"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu",
+     "src/ops/sparse_moe/streamed.h",
+     "src/ops/sparse_moe/streamed_cpu.h"
+    ]
+   }
+  },
+  "src/core/expert_direct.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.cu",
+     "src/core/expert_direct.cpp"
+    ]
+   }
+  },
+  "src/core/expert_disk.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.h",
+     "src/core/expert_direct.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/expert_runtime.h"
+    ]
+   }
+  },
+  "src/core/expert_mirror.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.cu",
+     "src/core/expert_mirror.cpp"
+    ]
+   }
+  },
+  "src/core/expert_parallel.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_parallel.cpp"
+    ],
+    "models/(root)": [
+     "src/models/divided_head.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ]
+   }
+  },
+  "src/core/expert_split.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.cu",
+     "src/core/expert_split.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/streamed_cpu.cpp"
+    ]
+   }
+  },
+  "src/core/expert_tier.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.h",
+     "src/core/expert_tier.cpp"
+    ]
+   }
+  },
+  "src/core/file_read_error.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_direct.cpp",
+     "src/core/file_read_queue.cpp"
+    ]
+   }
+  },
+  "src/core/file_read_queue.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.cu",
+     "src/core/file_read_queue.cpp"
+    ]
+   }
+  },
+  "src/core/gdn_replay_records.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/gdn_replay_records.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/stage_runtime.h",
+     "src/models/qwen3_5/execution/text.h",
+     "src/models/qwen3_5/program/planning/startup.h",
+     "src/models/qwen3_5/program/program_impl.h"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/launch.h"
+    ],
+    "include": [
+     "include/ninfer/ops/gdn_replay.h"
+    ]
+   }
+  },
+  "src/core/gpu_clock_floor.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/gpu_clock_floor.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/engine.cpp"
+    ]
+   }
+  },
+  "src/core/gpu_telemetry.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/gpu_telemetry.cpp"
+    ],
+    "serve": [
+     "src/serve/http_server.cpp",
+     "src/serve/serve_metrics.h"
+    ]
+   }
+  },
+  "src/core/growable_region.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_delivery.cu",
+     "src/core/growable_region.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ]
+   }
+  },
+  "src/core/host_kv_arena.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/host_kv_arena.cpp",
+     "src/core/paged_kv_cache.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/planning/startup.cpp",
+     "src/models/qwen3_5/program/prefix/hybrid_host_layout.h",
+     "src/models/qwen3_5/program/program_impl.h",
+     "src/models/qwen3_5/program/storage/host_kv_store.h",
+     "src/models/qwen3_5/program/storage/session_snapshot.cpp"
+    ]
+   }
+  },
+  "src/core/host_kv_clamp.h": {
+   "needed_A": "kept-engine",
+   "needed_B": null,
+   "kept_includers_A": {
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/program_impl.cpp"
+    ]
+   }
+  },
+  "src/core/host_memory.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.cpp"
+    ],
+    "core": [
+     "src/core/host_memory.cpp",
+     "src/core/host_pages.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/host_memory.h"
+    ]
+   }
+  },
+  "src/core/host_pages.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.h"
+    ],
+    "core": [
+     "src/core/host_kv_arena.h",
+     "src/core/host_pages.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/prefix/hybrid_cache.h"
+    ],
+    "runtime": [
+     "src/runtime/engine/context_image_store.h"
+    ]
+   }
+  },
+  "src/core/host_worker_pool.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_direct.cpp",
+     "src/core/host_worker_pool.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/frontend/media_cache.cpp"
+    ]
+   }
+  },
+  "src/core/io_priority.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/io_priority.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/engine.cpp"
+    ]
+   }
+  },
+  "src/core/kv_expert_loan.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/kv_expert_loan.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/program_impl.h"
+    ]
+   }
+  },
+  "src/core/kv_loan.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/kv_expert_loan.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/vision_overlay.cpp"
+    ]
+   }
+  },
+  "src/core/layout.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/cyclic_kv_cache.h",
+     "src/core/gdn_replay_records.h",
+     "src/core/layout.cpp",
+     "src/core/linear_attention_state.h",
+     "src/core/paged_kv_cache.h"
+    ],
+    "models/dspine": [
+     "src/models/dspine/runtime.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/ffn.cpp",
+     "src/models/qwen3_5/execution/mtp.cpp",
+     "src/models/qwen3_5/execution/rotation.h",
+     "src/models/qwen3_5/execution/vision.cpp",
+     "src/models/qwen3_5/execution/workspace.h",
+     "src/models/qwen3_5/program/planning/startup.h"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path_plan.h"
+    ],
+    "ops/common": [
+     "src/ops/common/sampling_workspace.h"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/context_kv_materialize.cpp"
+    ],
+    "ops/dspine": [
+     "src/ops/dspine/dspine.cpp"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.cpp",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_snapshot_plan.cpp",
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_snapshot_plan_unified.cpp"
+    ],
+    "ops/hyper_connection": [
+     "src/ops/hyper_connection/hyper_connection.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/fp8/fp8_a8_plan.h",
+     "src/ops/linear/gguf/gguf_linear.cpp",
+     "src/ops/linear/nvfp4/nvfp4_a4_plan.h",
+     "src/ops/linear/nvfp4/nvfp4_w4a4_plan.h",
+     "src/ops/linear/part_projection.cpp",
+     "src/ops/linear/sm70/sm70_integer.cu"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/chunked/launch.h",
+     "src/ops/linear_attention/gated_delta_net/gated_delta_net.cpp",
+     "src/ops/linear_attention/gated_delta_net/two_stage/launch.h"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan.cpp",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan_unified.cpp",
+     "src/ops/linear_swiglu/q4/q4_linear_swiglu_plan.cpp"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/linear_topk_workspace.h"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/moe_experts_bf16.cu",
+     "src/ops/moe_experts/moe_experts_gguf.cu",
+     "src/ops/moe_experts/moe_experts_native.cu",
+     "src/ops/moe_experts/moe_latent_gguf.cu"
+    ],
+    "ops/moe_route": [
+     "src/ops/moe_route/moe_route.cu"
+    ],
+    "ops/ple_inject": [
+     "src/ops/ple_inject/ple_inject.cu"
+    ],
+    "ops/qsa_indexer": [
+     "src/ops/qsa_indexer/qsa_indexer.cu"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/int8/prompt_fast_plan.h",
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt_fast_plan.h",
+     "src/ops/softmax_attention/dense/context/context_softmax_attention.cpp",
+     "src/ops/softmax_attention/dense/packed/packed_softmax_attention.cpp",
+     "src/ops/softmax_attention/sliding_window/sliding_window_attention.cpp"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_plan.cpp",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_plan.cpp",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t_plan.cpp",
+     "src/ops/sparse_moe/streamed.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_add.cpp",
+     "src/ops/wrapper/linear_swiglu.cpp"
+    ]
+   }
+  },
+  "src/core/linear_attention_state.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/linear_attention_state.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/stage_runtime.h",
+     "src/models/qwen3_5/execution/text.h",
+     "src/models/qwen3_5/state/state_image.h"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/launch.h"
+    ],
+    "include": [
+     "include/ninfer/ops/gdn_replay.h"
+    ]
+   }
+  },
+  "src/core/mapped_host_copy.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/mapped_host_copy.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/model_instance.cpp"
+    ]
+   }
+  },
+  "src/core/nvml_library.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/gpu_clock_floor.cpp",
+     "src/core/gpu_telemetry.cpp",
+     "src/core/nvml_library.cpp"
+    ]
+   }
+  },
+  "src/core/nvtx.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/decode_graph.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/drafter.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/draft.cpp",
+     "src/models/qwen3_5/execution/text.cpp",
+     "src/models/qwen3_5/execution/vision.cpp",
+     "src/models/qwen3_5/program/decode.cpp",
+     "src/models/qwen3_5/program/graph_execution.h",
+     "src/models/qwen3_5/program/graphs.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/sparse_moe.cpp"
+    ],
+    "runtime": [
+     "src/runtime/contract/timing.h",
+     "src/runtime/engine/engine.cpp",
+     "src/runtime/engine/engine_core.h",
+     "src/runtime/engine/request_record.h"
+    ]
+   }
+  },
+  "src/core/paged_kv_cache.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/host_kv_arena.h",
+     "src/core/kv_expert_loan.h",
+     "src/core/kv_loan.h",
+     "src/core/paged_kv_cache.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/vision_overlay.h",
+     "src/models/qwen3_5/program/storage/kv_store.h",
+     "src/models/qwen3_5/state/decoder_state.h"
+    ]
+   }
+  },
+  "src/core/paged_kv_page.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/paged_kv_view.h"
+    ],
+    "ops/kernel": [
+     "src/ops/kernel/paged_kv_address.cuh"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/int8/prompt_fast_plan.h"
+    ]
+   }
+  },
+  "src/core/paged_kv_storage.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/paged_kv_cache.h",
+     "src/core/paged_kv_view.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.cpp"
+    ],
+    "ops/kv_stream": [
+     "src/ops/kv_stream/kv_stream.cu"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/small_t.cpp"
+    ],
+    "ops/sparse_attention": [
+     "src/ops/sparse_attention/sparse_attention.cu"
+    ]
+   }
+  },
+  "src/core/paged_kv_view.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/paged_kv_cache.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.cpp",
+     "src/models/qwen3_5/program/planning/output_budget.h",
+     "src/models/qwen3_5/program/prefix/hybrid_cache.cpp"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/fp8/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/fp8/small_t.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/k8v4/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/k8v4/small_t.cpp",
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt.cu",
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt_fast.cu"
+    ],
+    "runtime": [
+     "src/runtime/engine/model_instance.cpp"
+    ],
+    "include": [
+     "include/ninfer/ops/kv_cache_append.h",
+     "include/ninfer/ops/kv_stream.h",
+     "include/ninfer/ops/softmax_attention.h",
+     "include/ninfer/ops/sparse_attention.h"
+    ]
+   }
+  },
+  "src/core/pdl.cuh": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/q8/q8_dflash2_attn_input.cu"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path.cu"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/materialize.cu"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_partial.cu",
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_reduce.cu",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_materialized.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused.cu",
+     "src/ops/gdn_input_proj/q4_q5/q4_q5_gdn_input_independent.cu",
+     "src/ops/gdn_input_proj/q4_q5/q4_q5_gdn_input_independent_unified.cu"
+    ],
+    "ops/kernel": [
+     "src/ops/kernel/argmax.cuh",
+     "src/ops/kernel/embed_gather.cuh",
+     "src/ops/kernel/prepare_masked_block.cuh",
+     "src/ops/kernel/prepare_ragged_prefix.cuh",
+     "src/ops/kernel/rmsnorm.cuh",
+     "src/ops/kernel/rmsnorm_pack_tail.cuh"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/argmax.cu",
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/prepare_masked_block.cu",
+     "src/ops/launcher/prepare_ragged_prefix.cu",
+     "src/ops/launcher/rmsnorm.cu",
+     "src/ops/launcher/rmsnorm_pack_tail.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_a16_sliced_k_mma.cuh",
+     "src/ops/linear/bf16/bf16_n256_k5120.cuh",
+     "src/ops/linear/bf16/shapes/n256_k5120.cu",
+     "src/ops/linear/fp8/fp8_a16_ksplit_mma.cuh",
+     "src/ops/linear/fp8/fp8_a16_simt.cuh",
+     "src/ops/linear/fp8/fp8_a16_sliced_k_mma.cuh"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/fp8/fp8_linear_add_small_t.cu",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_w4a4.cu"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/recurrent.cu",
+     "src/ops/linear_attention/gated_delta_net/recurrent.cuh"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_w4a4.cu",
+     "src/ops/linear_swiglu/q8/q8_dflash2_linear_swiglu.cu"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/merge.cu",
+     "src/ops/linear_topk/q4.cu"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/kernel.cuh",
+     "src/ops/rmsnorm_rope/launch.cu"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/sliding_window/kernel.cuh",
+     "src/ops/softmax_attention/sliding_window/launch.cu"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t_kernels.cu"
+    ]
+   }
+  },
+  "src/core/pdl_arch.cuh": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "models/inkling2": [
+     "src/models/inkling2/kernels.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/gguf/ggml_bridge_vec.cuh"
+    ]
+   }
+  },
+  "src/core/pdl_scope.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/pdl_arch.cuh"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ]
+   }
+  },
+  "src/core/peer_preflight.h": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "core": [
+     "src/core/device.cu",
+     "src/core/peer_preflight.cpp"
+    ]
+   }
+  },
+  "src/core/pinned_memory.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.cpp",
+     "src/artifact/materializer.h"
+    ],
+    "core": [
+     "src/core/arena.cu",
+     "src/core/device_snapshot.cu",
+     "src/core/evictable_weight_pool.cu",
+     "src/core/expert_delivery.cu",
+     "src/core/expert_direct.cpp",
+     "src/core/host_pages.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/vision_overlay.cpp",
+     "src/models/qwen3_5/execution/vision_overlay.h",
+     "src/models/qwen3_5/program/graft_injection.cpp",
+     "src/models/qwen3_5/program/program_impl.cpp",
+     "src/models/qwen3_5/program/program_impl.h",
+     "src/models/qwen3_5/program/structured_round.h"
+    ],
+    "runtime": [
+     "src/runtime/engine/inkling2_core.cpp"
+    ]
+   }
+  },
+  "src/core/qtype.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/binder.cpp",
+     "src/artifact/binder.h",
+     "src/artifact/formats.cpp",
+     "src/artifact/materializer.cpp",
+     "src/artifact/selection.cpp",
+     "src/artifact/transcode.cpp"
+    ],
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/weight_view.cpp",
+     "src/core/weight_view.h"
+    ],
+    "models/dspine": [
+     "src/models/dspine/drafter.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.cpp",
+     "src/models/inkling2/cpu_experts.h",
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/model.cpp",
+     "src/models/inkling2/vision.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/config.h",
+     "src/models/qwen3_5/execution/dspine_head.h",
+     "src/models/qwen3_5/execution/ffn.cpp",
+     "src/models/qwen3_5/execution/gdn.cpp",
+     "src/models/qwen3_5/execution/linear.h",
+     "src/models/qwen3_5/execution/parameters.cpp"
+    ],
+    "ops/weight_input.cpp": [
+     "src/ops/weight_input.cpp"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_int8.cu",
+     "src/ops/attn_input_proj/q4_q5/q4_q5_attn_input_a8.cu",
+     "src/ops/attn_input_proj/q4_q5/q4_q5_attn_input_gemm_mma.cu"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/context_kv_materialize.cpp"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/nvfp4/nvfp4_gdn_input_int8.cu",
+     "src/ops/gdn_input_proj/q4_q5/q4_q5_gdn_input_a8.cu",
+     "src/ops/gdn_input_proj/q4_q5/q4_q5_gdn_input_gemm_mma.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/fp8/fp8_format.cpp",
+     "src/ops/linear/gguf/gguf_linear.cpp",
+     "src/ops/linear/gguf/gguf_linear.h",
+     "src/ops/linear/linear.cpp",
+     "src/ops/linear/nvfp4/nvfp4_format.cpp",
+     "src/ops/linear/nvfp4/nvfp4_int8_grouped.cu"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_int8.cu"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_plan.cpp"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_int8_grouped.cu",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan.cpp",
+     "src/ops/linear_swiglu/q4/q4_linear_swiglu_gemv.cu",
+     "src/ops/linear_swiglu/q4a8/a8_linear_add.cu",
+     "src/ops/linear_swiglu/q4a8/q4a8_linear_swiglu.cu",
+     "src/ops/linear_swiglu/q4cublas/w4_cublas_prefill.cu"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/linear_topk.cpp"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/cpu_projection.h",
+     "src/ops/moe_experts/gguf_expert_cpu.cpp",
+     "src/ops/moe_experts/gguf_expert_cpu.h",
+     "src/ops/moe_experts/gguf_expert_cpu_avx2.cpp",
+     "src/ops/moe_experts/moe_expert_cpu.cpp",
+     "src/ops/moe_experts/moe_experts_gguf.cu"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/decode/sparse_moe_decode_plan.cpp",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_plan.cpp",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t_plan.cpp",
+     "src/ops/sparse_moe/streamed_cpu.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/candidate_selector.cpp",
+     "src/ops/wrapper/dynamic_grouped_conv.cpp",
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/gdn_gating_proj.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp"
+    ],
+    "include": [
+     "include/ninfer/ops/moe_experts.h"
+    ],
+    "other": [
+     "tools/t2_a8_tile_probe.cu",
+     "tools/t2_cublas_probe.cu",
+     "tools/w4_row_scale_error.cpp"
+    ]
+   }
+  },
+  "src/core/snapshot_checksum.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/storage/session_snapshot.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/engine.cpp"
+    ]
+   }
+  },
+  "src/core/stage_link.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/expert_parallel.h",
+     "src/core/stage_link.cu"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/stage_runtime.h"
+    ]
+   }
+  },
+  "src/core/stage_plan.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.cpp",
+     "src/models/qwen3_5/weights.h"
+    ]
+   }
+  },
+  "src/core/startup.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/model.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/model.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/prefix/hybrid_cache.h",
+     "src/models/qwen3_5/program/prefix/hybrid_program.cpp",
+     "src/models/qwen3_5/program/program_impl.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/engine.cpp",
+     "src/runtime/engine/inkling2_core.cpp",
+     "src/runtime/engine/model_instance.cpp"
+    ]
+   }
+  },
+  "src/core/tensor.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/arena.h",
+     "src/core/cyclic_kv_cache.h",
+     "src/core/gdn_replay_records.h",
+     "src/core/layout.h",
+     "src/core/linear_attention_state.h",
+     "src/core/paged_kv_cache.h"
+    ],
+    "models/dspine": [
+     "src/models/dspine/drafter.h",
+     "src/models/dspine/model.h",
+     "src/models/dspine/runtime.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/auxiliary_replicas.h",
+     "src/models/qwen3_5/execution/rotation.h",
+     "src/models/qwen3_5/execution/steering.h",
+     "src/models/qwen3_5/execution/text.h",
+     "src/models/qwen3_5/execution/vision.h",
+     "src/models/qwen3_5/execution/visual_scatter.h"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan.h",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan_unified.h",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_plan.h",
+     "src/ops/attn_input_proj/fp8/fp8_attn_input_plan_unified.h",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_plan.h",
+     "src/ops/attn_input_proj/nvfp4/nvfp4_attn_input_plan_unified.h"
+    ],
+    "ops/candidate_selector": [
+     "src/ops/candidate_selector/bf16/candidate_selector_path_plan.h"
+    ],
+    "ops/common": [
+     "src/ops/common/direct_weight.cuh",
+     "src/ops/common/rowsplit_a8_mma.cuh",
+     "src/ops/common/rowsplit_grouped_mma.cuh"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_kernels.h",
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_plan.h",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_kernels.h",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_plan.h"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_kernels.h",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_plan.h"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_plan.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_input_plan_unified.h",
+     "src/ops/gdn_input_proj/gdn_conv_output.cuh",
+     "src/ops/gdn_input_proj/gdn_projected_conv.h"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/add_bias.h",
+     "src/ops/launcher/argmax.h",
+     "src/ops/launcher/cast.h",
+     "src/ops/launcher/causal_conv1d.h",
+     "src/ops/launcher/embed_gather.h",
+     "src/ops/launcher/gdn_gating.h"
+    ],
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_launch.h",
+     "src/ops/linear/bf16/bf16_operands.h",
+     "src/ops/linear/bf16/bf16_vector.h",
+     "src/ops/linear/fp8/fp8_a8_plan.h",
+     "src/ops/linear/fp8/fp8_dispatch.h",
+     "src/ops/linear/fp8/fp8_format.h"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_plan.h",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan_unified.h",
+     "src/ops/linear_add/fp8/fp8_linear_add_plan.h",
+     "src/ops/linear_add/fp8/fp8_linear_add_plan_unified.h",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_plan.h",
+     "src/ops/linear_add/nvfp4/nvfp4_linear_add_plan_unified.h"
+    ],
+    "ops/linear_attention": [
+     "src/ops/linear_attention/gated_delta_net/launch.h"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_kernels.h",
+     "src/ops/linear_pair/q8/q8_pair_kernels_unified.h",
+     "src/ops/linear_pair/q8/q8_pair_plan.h"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan.h",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan_unified.h",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_int8_grouped.cuh",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan.h",
+     "src/ops/linear_swiglu/nvfp4/nvfp4_linear_swiglu_plan_unified.h",
+     "src/ops/linear_swiglu/q4/q4_linear_swiglu_kernels.h"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/linear_topk_launch.h",
+     "src/ops/linear_topk/linear_topk_launch_unified.h"
+    ],
+    "ops/rmsnorm_rope": [
+     "src/ops/rmsnorm_rope/launch.h"
+    ],
+    "ops/softmax_attention": [
+     "src/ops/softmax_attention/dense/causal_cache/int8/prompt_fast_plan.h",
+     "src/ops/softmax_attention/dense/causal_cache/nvfp4/prompt_fast_plan.h",
+     "src/ops/softmax_attention/dense/causal_cache/sm70/prompt.h",
+     "src/ops/softmax_attention/dense/context/launch.h",
+     "src/ops/softmax_attention/dense/packed/launch.h"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode.h",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill.h",
+     "src/ops/sparse_moe/small_t/sparse_moe_small_t.h"
+    ],
+    "include": [
+     "include/ninfer/ops/add_bias.h",
+     "include/ninfer/ops/argmax.h",
+     "include/ninfer/ops/attn_input_proj.h",
+     "include/ninfer/ops/candidate_selector.h",
+     "include/ninfer/ops/cast.h",
+     "include/ninfer/ops/causal_conv1d_silu.h"
+    ],
+    "other": [
+     "tools/t2_a8_tile_probe.cu",
+     "tools/t2_cublas_probe.cu"
+    ]
+   }
+  },
+  "src/core/tensor_parallel.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/tensor_parallel.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/stage_runtime.h",
+     "src/models/qwen3_5/program/planning/startup.cpp"
+    ],
+    "runtime": [
+     "src/runtime/engine/inkling2_core.cpp",
+     "src/runtime/engine/model_instance.cpp"
+    ],
+    "other": [
+     "tools/tp_exchange_bench.cu"
+    ]
+   }
+  },
+  "src/core/tensor_split.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/tensor_split.cpp"
+    ],
+    "models/(root)": [
+     "src/models/divided_head.cpp",
+     "src/models/expert_parallel.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/model.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/load.cpp",
+     "src/models/qwen3_5/load/text.cpp"
+    ]
+   }
+  },
+  "src/core/tma_descriptor_staging.cuh": {
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine",
+   "kept_includers_A": {
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_a16_tma_mma.cuh",
+     "src/ops/linear/fp8/fp8_a8_tma_mma.cuh",
+     "src/ops/linear/nvfp4/nvfp4_a4_tma.cuh",
+     "src/ops/linear/nvfp4/nvfp4_w4a4_tma.cuh"
+    ]
+   }
+  },
+  "src/core/transfer_work.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/host_kv_arena.h"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/state/state_image.h"
+    ],
+    "runtime": [
+     "src/runtime/contract/resources.h",
+     "src/runtime/engine/context_cache/context_cost.h"
+    ]
+   }
+  },
+  "src/core/vmm.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/materializer.cpp",
+     "src/artifact/materializer.h"
+    ],
+    "core": [
+     "src/core/evictable_kv_pool.cu",
+     "src/core/evictable_weight_pool.cu",
+     "src/core/expert_delivery.cu",
+     "src/core/expert_direct.cpp",
+     "src/core/growable_region.h",
+     "src/core/vmm.cu"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/expert_runtime.cpp",
+     "src/models/qwen3_5/program/program_impl.h"
+    ],
+    "runtime": [
+     "src/runtime/engine/model_instance.cpp"
+    ]
+   }
+  },
+  "src/core/wddm_budget.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/arena.cu"
+    ],
+    "runtime": [
+     "src/runtime/engine/model_instance.cpp"
+    ]
+   }
+  },
+  "src/core/weight.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/formats.h",
+     "src/artifact/permute_row_split.cu",
+     "src/artifact/transcode.h"
+    ],
+    "calibration": [
+     "src/calibration/device_calibration.cu"
+    ],
+    "core": [
+     "src/core/weight_view.h"
+    ],
+    "models/(root)": [
+     "src/models/divided_head.h"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/cpu_experts.h",
+     "src/models/inkling2/vision.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/execution/dspine_head.h",
+     "src/models/qwen3_5/execution/rotation.h",
+     "src/models/qwen3_5/execution/text.h",
+     "src/models/qwen3_5/execution/vision.h",
+     "src/models/qwen3_5/expert_layout.h",
+     "src/models/qwen3_5/load/vision_cpu.h"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_decode.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_gemm_mma.cu",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan.cpp",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan.h",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan_unified.cpp",
+     "src/ops/attn_input_proj/bf16/bf16_attn_input_plan_unified.h"
+    ],
+    "ops/context_kv_materialize": [
+     "src/ops/context_kv_materialize/context_kv_materialize.cpp"
+    ],
+    "ops/dynamic_grouped_conv": [
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_kernels.h",
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_partial.cu",
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_plan.cpp",
+     "src/ops/dynamic_grouped_conv/bf16/bf16_dynamic_grouped_conv_prepare_plan.h",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_kernels.h",
+     "src/ops/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_materialized.cu"
+    ],
+    "ops/gdn_gating_proj": [
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_kernels.cu",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_kernels.h",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_plan.cpp",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_gating_proj_plan.h",
+     "src/ops/gdn_gating_proj/bf16/bf16_gdn_norm_gating_proj_27.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_fused_unified.cu",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan.h",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.cpp",
+     "src/ops/gdn_input_proj/fp8/fp8_gdn_conv_plan_unified.h"
+    ],
+    "ops/launcher": [
+     "src/ops/launcher/embed_gather.cu",
+     "src/ops/launcher/embed_gather.h",
+     "src/ops/launcher/hadamard_transform.h"
+    ],
+    "ops/linear": [
+     "src/ops/linear/bf16/bf16_dispatch.h",
+     "src/ops/linear/bf16/bf16_launch.h",
+     "src/ops/linear/bf16/bf16_operands.h",
+     "src/ops/linear/bf16/bf16_vector.h",
+     "src/ops/linear/fp8/fp8_a8.cu",
+     "src/ops/linear/fp8/fp8_a8_plan.h"
+    ],
+    "ops/linear_add": [
+     "src/ops/linear_add/bf16/bf16_linear_add_decode.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_gemm_mma.cu",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan.cpp",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan.h",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan_unified.cpp",
+     "src/ops/linear_add/bf16/bf16_linear_add_plan_unified.h"
+    ],
+    "ops/linear_pair": [
+     "src/ops/linear_pair/q8/q8_pair_decode.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_concat_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_mma_unified.cu",
+     "src/ops/linear_pair/q8/q8_pair_gemm_splitk.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a16.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_a8.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_decode_unified.cu",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan.cpp",
+     "src/ops/linear_swiglu/fp8/fp8_linear_swiglu_plan.h"
+    ],
+    "ops/linear_topk": [
+     "src/ops/linear_topk/fp8.cu",
+     "src/ops/linear_topk/fp8_m64.cu",
+     "src/ops/linear_topk/fp8_m64_unified.cu",
+     "src/ops/linear_topk/fp8_unified.cu",
+     "src/ops/linear_topk/linear_topk.cpp",
+     "src/ops/linear_topk/linear_topk_launch.h"
+    ],
+    "ops/moe_experts": [
+     "src/ops/moe_experts/cpu_projection.h",
+     "src/ops/moe_experts/gguf_expert_cpu.h"
+    ],
+    "ops/sparse_moe": [
+     "src/ops/sparse_moe/decode/sparse_moe_decode.h",
+     "src/ops/sparse_moe/decode/sparse_moe_decode_kernels.cu",
+     "src/ops/sparse_moe/decode/sparse_moe_decode_plan.cpp",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill.h",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_kernels.cu",
+     "src/ops/sparse_moe/prefill/sparse_moe_prefill_plan.cpp"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/dynamic_grouped_conv.cpp",
+     "src/ops/wrapper/gdn_gating_proj.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_add.cpp",
+     "src/ops/wrapper/linear_pair.cpp"
+    ],
+    "include": [
+     "include/ninfer/ops/attn_input_proj.h",
+     "include/ninfer/ops/candidate_selector.h",
+     "include/ninfer/ops/context_kv_materialize.h",
+     "include/ninfer/ops/dynamic_grouped_conv.h",
+     "include/ninfer/ops/embedding.h",
+     "include/ninfer/ops/gdn_gating_proj.h"
+    ],
+    "other": [
+     "tools/t2_a8_tile_probe.cu",
+     "tools/t2_cublas_probe.cu",
+     "tools/w4_row_scale_error.cpp"
+    ]
+   }
+  },
+  "src/core/weight_view.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "artifact": [
+     "src/artifact/layouts.h",
+     "src/artifact/materializer.h",
+     "src/artifact/permute_row_split.h",
+     "src/artifact/reader.h",
+     "src/artifact/schema.cpp",
+     "src/artifact/selection.h"
+    ],
+    "core": [
+     "src/core/weight_view.cpp"
+    ],
+    "models/dspine": [
+     "src/models/dspine/model.cpp"
+    ],
+    "models/inkling2": [
+     "src/models/inkling2/executor.cpp",
+     "src/models/inkling2/vision.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/auxiliary_replicas.h",
+     "src/models/qwen3_5/execution/parameters.cpp",
+     "src/models/qwen3_5/load/vision_cpu.h",
+     "src/models/qwen3_5/weights.h"
+    ],
+    "ops/attn_input_proj": [
+     "src/ops/attn_input_proj/q4_q5/q4_q5_attn_input_a8.cu"
+    ],
+    "ops/gdn_input_proj": [
+     "src/ops/gdn_input_proj/q4_q5/q4_q5_gdn_input_a8.cu"
+    ],
+    "ops/linear": [
+     "src/ops/linear/sm70/sm70_integer.cu"
+    ],
+    "ops/linear_swiglu": [
+     "src/ops/linear_swiglu/q4a8/a8_linear_add.cu",
+     "src/ops/linear_swiglu/q4cublas/w4_cublas_prefill.cu"
+    ],
+    "ops/wrapper": [
+     "src/ops/wrapper/attn_input_proj.cpp",
+     "src/ops/wrapper/embedding.cpp",
+     "src/ops/wrapper/gdn_input_proj.cpp",
+     "src/ops/wrapper/linear_swiglu.cpp"
+    ],
+    "include": [
+     "include/ninfer/ops/weight_input.h"
+    ],
+    "other": [
+     "tools/w4_row_scale_error.cpp"
+    ]
+   }
+  },
+  "src/core/wide_math.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "runtime": [
+     "src/runtime/contract/resources.h",
+     "src/runtime/engine/context_cache/context_cost.cpp",
+     "src/runtime/engine/context_cache/materialization_planner.h"
+    ]
+   }
+  },
+  "src/core/zero_pages.h": {
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure",
+   "kept_includers_A": {
+    "core": [
+     "src/core/zero_pages.cpp"
+    ],
+    "models/qwen3_5": [
+     "src/models/qwen3_5/program/ngram_proposer.h"
+    ]
+   }
+  },
+  "src/core/arena.cu": {
+   "impl_of": [
+    "src/core/arena.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/cpu_spin_pool.cpp": {
+   "impl_of": [
+    "src/core/cpu_spin_pool.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/cuda_host_handshake.cu": {
+   "impl_of": [
+    "src/core/cuda_host_handshake.cuh",
+    "src/core/cuda_host_handshake.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/cyclic_kv_cache.cpp": {
+   "impl_of": [
+    "src/core/cyclic_kv_cache.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/decode_graph.cpp": {
+   "impl_of": [
+    "src/core/decode_graph.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/device.cu": {
+   "impl_of": [
+    "src/core/device.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/device_launch.cpp": {
+   "impl_of": [
+    "src/core/device_launch.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/device_snapshot.cu": {
+   "impl_of": [
+    "src/core/device_snapshot.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/device_wait.cu": {
+   "impl_of": [
+    "src/core/device_wait.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/direct_storage_reader.cpp": {
+   "impl_of": [
+    "src/core/direct_storage_reader.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/disk_kv_bridge.cpp": {
+   "impl_of": [
+    "src/core/disk_kv_bridge.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/disk_kv_store.cpp": {
+   "impl_of": [
+    "src/core/disk_kv_store.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/dtype.cpp": {
+   "impl_of": [
+    "src/core/dtype.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/evictable_kv_pool.cu": {
+   "impl_of": [
+    "src/core/evictable_kv_pool.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/evictable_weight_pool.cu": {
+   "impl_of": [
+    "src/core/evictable_weight_pool.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/expert_delivery.cu": {
+   "impl_of": [
+    "src/core/expert_delivery.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/expert_direct.cpp": {
+   "impl_of": [
+    "src/core/expert_direct.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/expert_mirror.cpp": {
+   "impl_of": [
+    "src/core/expert_mirror.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/expert_parallel.cpp": {
+   "impl_of": [
+    "src/core/expert_parallel.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/expert_split.cpp": {
+   "impl_of": [
+    "src/core/expert_split.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/expert_tier.cpp": {
+   "impl_of": [
+    "src/core/expert_tier.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/file_read_queue.cpp": {
+   "impl_of": [
+    "src/core/file_read_queue.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/gdn_replay_records.cpp": {
+   "impl_of": [
+    "src/core/gdn_replay_records.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/gpu_clock_floor.cpp": {
+   "impl_of": [
+    "src/core/gpu_clock_floor.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/gpu_telemetry.cpp": {
+   "impl_of": [
+    "src/core/gpu_telemetry.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/growable_region.cu": {
+   "impl_of": [
+    "src/core/growable_region.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/host_kv_arena.cpp": {
+   "impl_of": [
+    "src/core/host_kv_arena.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/host_memory.cpp": {
+   "impl_of": [
+    "src/core/host_memory.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/host_pages.cpp": {
+   "impl_of": [
+    "src/core/host_pages.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/host_worker_pool.cpp": {
+   "impl_of": [
+    "src/core/host_worker_pool.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/io_priority.cpp": {
+   "impl_of": [
+    "src/core/io_priority.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/kv_expert_loan.cpp": {
+   "impl_of": [
+    "src/core/kv_expert_loan.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/layout.cpp": {
+   "impl_of": [
+    "src/core/layout.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/linear_attention_state.cpp": {
+   "impl_of": [
+    "src/core/linear_attention_state.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/mapped_host_copy.cu": {
+   "impl_of": [
+    "src/core/mapped_host_copy.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/nvml_library.cpp": {
+   "impl_of": [
+    "src/core/nvml_library.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/paged_kv_cache.cpp": {
+   "impl_of": [
+    "src/core/paged_kv_cache.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/peer_preflight.cpp": {
+   "impl_of": [
+    "src/core/peer_preflight.h"
+   ],
+   "needed_A": "kept-engine",
+   "needed_B": "kept-engine"
+  },
+  "src/core/stage_link.cu": {
+   "impl_of": [
+    "src/core/stage_link.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/tensor.cpp": {
+   "impl_of": [
+    "src/core/tensor.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/tensor_parallel.cu": {
+   "impl_of": [
+    "src/core/tensor_parallel.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/tensor_split.cpp": {
+   "impl_of": [
+    "src/core/tensor_split.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/vmm.cu": {
+   "impl_of": [
+    "src/core/vmm.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/weight_view.cpp": {
+   "impl_of": [
+    "src/core/weight_view.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  },
+  "src/core/zero_pages.cpp": {
+   "impl_of": [
+    "src/core/zero_pages.h"
+   ],
+   "needed_A": "inkling-closure",
+   "needed_B": "inkling-closure"
+  }
+ },
+ "models_in_closure": {
+  "(root)": [
+   "src/models/divided_head.h",
+   "src/models/expert_parallel.h",
+   "src/models/expert_profile.h",
+   "src/models/kv_storage_name.h",
+   "src/models/load_options.h",
+   "src/models/registry.h"
+  ],
+  "dspine": [
+   "src/models/dspine/config.h",
+   "src/models/dspine/drafter.h",
+   "src/models/dspine/model.h",
+   "src/models/dspine/runtime.h"
+  ],
+  "inkling2": [
+   "src/models/inkling2/config.cpp",
+   "src/models/inkling2/config.h",
+   "src/models/inkling2/cpu_experts.cpp",
+   "src/models/inkling2/cpu_experts.h",
+   "src/models/inkling2/executor.cpp",
+   "src/models/inkling2/executor.h",
+   "src/models/inkling2/kernels.cu",
+   "src/models/inkling2/kernels.h",
+   "src/models/inkling2/kv_codec.cuh",
+   "src/models/inkling2/kv_format.cpp",
+   "src/models/inkling2/kv_format.h",
+   "src/models/inkling2/kv_planes.cu",
+   "src/models/inkling2/kv_planes.h",
+   "src/models/inkling2/model.cpp",
+   "src/models/inkling2/model.h",
+   "src/models/inkling2/situ.h",
+   "src/models/inkling2/vision.cpp",
+   "src/models/inkling2/vision.h",
+   "src/models/inkling2/vision_kernels.cu",
+   "src/models/inkling2/vision_kernels.h"
+  ],
+  "qwen3_5": [
+   "src/models/qwen3_5/auxiliary_replicas.h",
+   "src/models/qwen3_5/config.h",
+   "src/models/qwen3_5/execution/expert_runtime.h",
+   "src/models/qwen3_5/execution/parameters.h",
+   "src/models/qwen3_5/execution/steering.h",
+   "src/models/qwen3_5/expert_admission.h",
+   "src/models/qwen3_5/expert_layout.h",
+   "src/models/qwen3_5/expert_sources.h",
+   "src/models/qwen3_5/frontend/chat_template.h",
+   "src/models/qwen3_5/frontend/frontend.h",
+   "src/models/qwen3_5/frontend/graft.h",
+   "src/models/qwen3_5/frontend/output_session.h",
+   "src/models/qwen3_5/frontend/prepared_prompt.h",
+   "src/models/qwen3_5/frontend/processor.h",
+   "src/models/qwen3_5/frontend/resources.h",
+   "src/models/qwen3_5/frontend/steering.h",
+   "src/models/qwen3_5/frontend/tokenizer.h",
+   "src/models/qwen3_5/load.h",
+   "src/models/qwen3_5/load/bindings.h",
+   "src/models/qwen3_5/measurement.h",
+   "src/models/qwen3_5/model.h",
+   "src/models/qwen3_5/ngram.h",
+   "src/models/qwen3_5/program/ngram_proposer.h",
+   "src/models/qwen3_5/program/program.h",
+   "src/models/qwen3_5/program/runtime_types.h",
+   "src/models/qwen3_5/weights.h"
+  ]
+ },
+ "unresolved_includes": {},
+ "conditional_includes": [],
+ "cmake": {
+  "models_includes": [
+   [
+    16,
+    "include(qwen3_5/loading_sources.cmake)"
+   ],
+   [
+    17,
+    "include(qwen3_5/frontend_sources.cmake)"
+   ],
+   [
+    18,
+    "include(qwen3_5/execution_sources.cmake)"
+   ],
+   [
+    19,
+    "include(qwen3_5/program_sources.cmake)"
+   ],
+   [
+    20,
+    "include(qwen4_exp/loading_sources.cmake)"
+   ],
+   [
+    21,
+    "include(gemma4/sources.cmake)"
+   ],
+   [
+    22,
+    "include(flint/sources.cmake)"
+   ],
+   [
+    23,
+    "include(deepseek_v41/sources.cmake)"
+   ],
+   [
+    24,
+    "include(inkling2/sources.cmake)"
+   ],
+   [
+    25,
+    "include(dspine/sources.cmake)"
+   ]
+  ],
+  "ops_sources_includes": [
+   [
+    26,
+    "include(basic_sources.cmake)"
+   ],
+   [
+    27,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/attn_input_proj/sources.cmake\")"
+   ],
+   [
+    28,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/candidate_selector/sources.cmake\")"
+   ],
+   [
+    29,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/context_kv_materialize/sources.cmake\")"
+   ],
+   [
+    30,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/dspine/sources.cmake\")"
+   ],
+   [
+    31,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/dynamic_grouped_conv/sources.cmake\")"
+   ],
+   [
+    32,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/gdn_gating_proj/sources.cmake\")"
+   ],
+   [
+    33,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/gdn_input_proj/sources.cmake\")"
+   ],
+   [
+    34,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/kv_cache/sources.cmake\")"
+   ],
+   [
+    35,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/linear/sources.cmake\")"
+   ],
+   [
+    36,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/linear_add/sources.cmake\")"
+   ],
+   [
+    37,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/linear_attention/sources.cmake\")"
+   ],
+   [
+    38,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/linear_pair/sources.cmake\")"
+   ],
+   [
+    39,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/linear_swiglu/sources.cmake\")"
+   ],
+   [
+    40,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/linear_topk/sources.cmake\")"
+   ],
+   [
+    41,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/rmsnorm_rope/sources.cmake\")"
+   ],
+   [
+    42,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/softmax_attention/sources.cmake\")"
+   ],
+   [
+    43,
+    "include(\"${CMAKE_CURRENT_LIST_DIR}/sparse_moe/sources.cmake\")"
+   ]
+  ],
+  "basic_sources_ops_dirs": [
+   "common",
+   "hyper_connection",
+   "kv_stream",
+   "launcher",
+   "moe_experts",
+   "moe_route",
+   "ple_inject",
+   "qsa_indexer",
+   "sparse_attention",
+   "wrapper"
+  ],
+  "core_source_count": 45
+ },
+ "engine_deleted_family_refs": [
+  [
+   18,
+   "#include \"runtime/engine/deepseek_v41_core.h\""
+  ],
+  [
+   19,
+   "#include \"runtime/engine/flint_core.h\""
+  ],
+  [
+   21,
+   "#include \"runtime/engine/gemma4_core.h\""
+  ],
+  [
+   22,
+   "#include \"runtime/engine/qwen4_exp_core.h\""
+  ],
+  [
+   52,
+   "return runtime::is_gemma4_artifact(path) || runtime::is_flint_artifact(path) ||"
+  ],
+  [
+   53,
+   "runtime::is_deepseek_v41_artifact(path) || runtime::is_inkling2_artifact(path) ||"
+  ],
+  [
+   54,
+   "runtime::is_qwen4_exp_artifact(path);"
+  ],
+  [
+   136,
+   "if (options.kv_cache_automatic && (runtime::is_flint_artifact(options.artifact_path) ||"
+  ],
+  [
+   137,
+   "runtime::is_deepseek_v41_artifact(options.artifact_path))) {"
+  ],
+  [
+   151,
+   "!runtime::is_qwen4_exp_artifact(options.artifact_path)) {"
+  ],
+  [
+   158,
+   "!runtime::is_qwen4_exp_artifact(options.artifact_path)) {"
+  ],
+  [
+   212,
+   "const bool flash_next = runtime::is_qwen4_exp_artifact(options.artifact_path);"
+  ],
+  [
+   213,
+   "if (!flash_next && !runtime::is_gemma4_artifact(options.artifact_path)) { return options; }"
+  ],
+  [
+   546,
+   "if (runtime::is_gemma4_artifact(options.artifact_path)) {"
+  ],
+  [
+   547,
+   "auto constructed    = runtime::construct_gemma4(options, device);"
+  ],
+  [
+   559,
+   "if (runtime::is_flint_artifact(options.artifact_path)) {"
+  ],
+  [
+   560,
+   "auto constructed    = runtime::construct_flint(options, device);"
+  ],
+  [
+   561,
+   "flint               = std::move(constructed.instance);"
+  ],
+  [
+   565,
+   "sampling_defaults   = flint->frontend.sampling_defaults();"
+  ],
+  [
+   568,
+   "core = std::make_unique<FlintCore>(*flint, device, options);"
+  ],
+  [
+   585,
+   "if (runtime::is_deepseek_v41_artifact(options.artifact_path)) {"
+  ],
+  [
+   586,
+   "auto constructed    = runtime::construct_deepseek_v41(options, device);"
+  ],
+  [
+   598,
+   "if (runtime::is_qwen4_exp_artifact(options.artifact_path)) {"
+  ],
+  [
+   599,
+   "auto constructed    = runtime::construct_qwen4_exp(options, device);"
+  ],
+  [
+   794,
+   ": flint    ? flint->frontend"
+  ],
+  [
+   803,
+   ": flint    ? flint->capacity"
+  ],
+  [
+   817,
+   "std::unique_ptr<runtime::FlintInstance> flint;"
+  ],
+  [
+   1308,
+   "if (impl_->flash || impl_->gemma || impl_->flint || impl_->deepseek || impl_->inkling) {"
+  ],
+  [
+   1317,
+   "impl_->flint || impl_->deepseek || impl_->inkling) {"
+  ],
+  [
+   1325,
+   "if (impl_->flash || impl_->gemma || impl_->flint || impl_->deepseek || impl_->inkling) {"
+  ],
+  [
+   1360,
+   "if (impl_->flash || impl_->gemma || impl_->flint || impl_->deepseek || impl_->inkling) {"
+  ]
+ ],
+ "public_unmapped": [],
+ "iterative": {
+  "four_models_removed": {
+   "removable": [
+    "hyper_connection",
+    "kv_stream",
+    "moe_route",
+    "ple_inject",
+    "qsa_indexer",
+    "sparse_attention",
+    "wrapper"
+   ],
+   "rounds": [
+    [
+     "hyper_connection",
+     "kv_stream",
+     "moe_route",
+     "ple_inject",
+     "qsa_indexer",
+     "sparse_attention",
+     "wrapper"
+    ]
+   ]
+  },
+  "qwen35_also_trimmed": {
+   "removable": [
+    "context_kv_materialize",
+    "dynamic_grouped_conv",
+    "gdn_gating_proj",
+    "hyper_connection",
+    "kv_stream",
+    "linear_topk",
+    "moe_route",
+    "ple_inject",
+    "qsa_indexer",
+    "sparse_attention",
+    "wrapper"
+   ],
+   "rounds": [
+    [
+     "context_kv_materialize",
+     "dynamic_grouped_conv",
+     "gdn_gating_proj",
+     "hyper_connection",
+     "kv_stream",
+     "linear_topk",
+     "moe_route",
+     "ple_inject",
+     "qsa_indexer",
+     "sparse_attention",
+     "wrapper"
+    ]
+   ]
+  }
+ },
+ "core_candidates": {
+  "four_models_removed": [],
+  "qwen35_also_trimmed": [
+   "src/core/host_kv_clamp.h"
+  ]
+ },
+ "public_provenance": {
+  "ops/attn_input_proj": [
+   "src/calibration/device_calibration.cu",
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/attention.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/mtp.cpp",
+   "src/models/qwen3_5/execution/text.cpp"
+  ],
+  "ops/linear_attention": [
+   "src/calibration/device_calibration.cu",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/gdn_input_proj": [
+   "src/calibration/device_calibration.cu",
+   "src/models/qwen3_5/execution/gdn.cpp",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/linear": [
+   "src/calibration/device_calibration.cu",
+   "src/models/dspine/drafter.cpp",
+   "src/models/inkling2/executor.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/ffn.cpp",
+   "src/models/qwen3_5/execution/linear.h",
+   "src/models/qwen3_5/execution/mtp.cpp",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/execution/vision.cpp",
+   "src/models/qwen3_5/load/prepare.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp",
+   "src/models/qwen3_5/weights.h"
+  ],
+  "ops/linear_add": [
+   "src/calibration/device_calibration.cu",
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/ffn.cpp",
+   "src/models/qwen3_5/execution/linear.h",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/linear_swiglu": [
+   "src/calibration/device_calibration.cu",
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/ffn.cpp",
+   "src/models/qwen3_5/execution/linear.h",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/launcher": [
+   "src/calibration/device_calibration.cu",
+   "src/models/dspine/drafter.cpp",
+   "src/models/dspine/drafter.h",
+   "src/models/dspine/runtime.cpp",
+   "src/models/qwen3_5/execution/attention.cpp",
+   "src/models/qwen3_5/execution/attention.h",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/ffn.cpp",
+   "src/models/qwen3_5/execution/mtp.cpp",
+   "src/models/qwen3_5/execution/rotation.h",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/execution/text.h",
+   "src/models/qwen3_5/execution/vision.cpp",
+   "src/models/qwen3_5/execution/visual_scatter.cpp",
+   "src/models/qwen3_5/program/context.h",
+   "src/models/qwen3_5/program/decode.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp",
+   "src/models/qwen3_5/program/planning/startup.h",
+   "src/models/qwen3_5/program/prefill.cpp",
+   "src/models/qwen3_5/program/program_impl.cpp",
+   "src/models/qwen3_5/program/program_impl.h",
+   "src/models/qwen3_5/program/round_buffers.cpp",
+   "src/models/qwen3_5/program/round_buffers.h",
+   "src/models/qwen3_5/program/speculative/mtp.cpp",
+   "src/models/qwen3_5/program/speculative/target_verification.cpp",
+   "src/models/qwen3_5/program/transactions/commit.cpp",
+   "src/runtime/contract/draft_sampling.h",
+   "src/runtime/contract/rope_scaling.h",
+   "src/runtime/engine/inkling2_core.cpp"
+  ],
+  "ops/softmax_attention": [
+   "src/calibration/device_calibration.cu",
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/execution/text.h",
+   "src/models/qwen3_5/execution/vision.cpp",
+   "src/models/qwen3_5/load/text.cpp",
+   "src/models/qwen3_5/program/context.h",
+   "src/models/qwen3_5/program/planning/graph_profiles.cpp",
+   "src/models/qwen3_5/program/planning/graph_profiles.h",
+   "src/models/qwen3_5/program/planning/startup.cpp",
+   "src/models/qwen3_5/program/program_impl.cpp",
+   "src/models/qwen3_5/state/decoder_state.cpp"
+  ],
+  "ops/candidate_selector": [
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp",
+   "src/models/qwen3_5/program/program_impl.cpp"
+  ],
+  "ops/dspine": [
+   "src/models/dspine/drafter.cpp"
+  ],
+  "ops/kv_cache": [
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/program/context.h",
+   "src/models/qwen3_5/program/graft_injection.cpp"
+  ],
+  "ops/linear_pair": [
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/mtp.cpp",
+   "src/models/qwen3_5/execution/text.cpp"
+  ],
+  "ops/rmsnorm_rope": [
+   "src/models/dspine/drafter.cpp",
+   "src/models/qwen3_5/execution/attention.cpp",
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/load/dflash2.cpp"
+  ],
+  "ops/moe_experts": [
+   "src/models/inkling2/executor.cpp"
+  ],
+  "ops/dynamic_grouped_conv": [
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/context_kv_materialize": [
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/linear_topk": [
+   "src/models/qwen3_5/execution/draft.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp",
+   "src/models/qwen3_5/program/program_impl.cpp"
+  ],
+  "ops/gdn_gating_proj": [
+   "src/models/qwen3_5/execution/gdn.cpp",
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/program/planning/startup.cpp"
+  ],
+  "ops/sparse_moe": [
+   "src/models/qwen3_5/execution/text.cpp",
+   "src/models/qwen3_5/execution/text.h"
+  ]
+ },
+ "tests": {
+  "candidate_ops": {
+   "hyper_connection": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_dflash2_ops.cpp",
+    "tests/ops/test_hyper_connection.cpp"
+   ],
+   "kv_stream": [
+    "tests/ops/test_kv_stream.cpp"
+   ],
+   "moe_route": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_moe_route.cpp"
+   ],
+   "ple_inject": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_ple_inject.cpp"
+   ],
+   "qsa_indexer": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_qsa_indexer.cpp"
+   ],
+   "sparse_attention": [
+    "tests/models/qwen4_exp/test_slice_real.cpp",
+    "tests/ops/test_kv_stream.cpp",
+    "tests/ops/test_sparse_attention.cpp"
+   ],
+   "wrapper": []
+  },
+  "families": {
+   "qwen4_exp": [
+    "tests/models/deepseek_v41/test_engram_table.cpp",
+    "tests/models/qwen4_exp/test_config.cpp",
+    "tests/models/qwen4_exp/test_expert_cache.cpp",
+    "tests/models/qwen4_exp/test_expert_misses.cu",
+    "tests/models/qwen4_exp/test_expert_stream.cpp",
+    "tests/models/qwen4_exp/test_generate_real.cpp",
+    "tests/models/qwen4_exp/test_hybrid_experts.cpp",
+    "tests/models/qwen4_exp/test_ngram_component.cpp",
+    "tests/models/qwen4_exp/test_ngram_draft_prefetch.cpp",
+    "tests/models/qwen4_exp/test_ngram_hash.cpp",
+    "tests/models/qwen4_exp/test_ngram_table.cpp",
+    "tests/models/qwen4_exp/test_slice_real.cpp"
+   ],
+   "deepseek_v41": [
+    "tests/models/deepseek_v41/test_engram_table.cpp",
+    "tests/models/deepseek_v41/test_kernels.cpp",
+    "tests/models/deepseek_v41/test_vision_kernels.cpp",
+    "tests/models/deepseek_v41/test_vision_real.cpp",
+    "tests/models/qwen3_5/test_deepseek_frontend.cpp"
+   ],
+   "gemma4": [
+    "tests/models/gemma4/test_assistant_real.cpp",
+    "tests/models/gemma4/test_kernels.cpp",
+    "tests/models/gemma4/test_kv.cpp",
+    "tests/models/gemma4/test_vision_cpu_kernels.cpp",
+    "tests/models/gemma4/test_vision_kernels.cpp",
+    "tests/models/gemma4/test_vision_real.cpp"
+   ],
+   "flint": [
+    "tests/models/flint/test_branches_real.cpp",
+    "tests/models/flint/test_kernels.cpp",
+    "tests/models/flint/test_kv_planes.cpp",
+    "tests/models/qwen3_5/test_flint_frontend.cpp"
+   ]
+  }
+ }
+}

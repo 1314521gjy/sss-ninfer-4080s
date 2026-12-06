@@ -1,0 +1,78 @@
+sss-ninfer-4080s NOTICE
+=======================
+
+This product includes software developed by third parties. The attributions
+below are provided in addition to the licence texts kept in the referenced
+locations. All original copyright notices and licence headers are preserved.
+
+
+1. NInfer (upstream engine, base of this fork)
+----------------------------------------------
+Project:  NInfer / ninfer-all
+Upstream: https://github.com/iamwavecut/ninfer-all
+Revision: 603a99caeeb7a258bf02fc5f029fb808bf01625c
+Release:  2026-11-24.1 (tag `2026-11-24.1`)
+Licence:  Apache License, Version 2.0
+Notice:   Copyright the NInfer authors and contributors.
+Text:     ./LICENSE
+Files:    All source files outside reference/ and docs/, retaining their
+          original copyright headers.
+
+
+2. Project Maya (reference excerpts only)
+-----------------------------------------
+Project:  Project Maya
+Upstream: https://github.com/mw00/project-maya
+Version:  1.1.77
+Licence:  MIT License
+Notice:   Copyright (c) 2026 Peasant Smith and the Project Maya contributors.
+Files:    reference/maya/* (selected design documents and source excerpts
+          extracted for architecture comparison; the full Maya source tree is
+          not included in this repository).
+
+
+3. ggml (quantized kernels)
+---------------------------
+Project:  ggml
+Upstream: https://github.com/ggml-org/ggml
+Licence:  MIT License
+Notice:   Copyright (c) 2023-2026 The ggml authors.
+Text:     third_party/ggml-quants/LICENSE
+Files:    third_party/ggml-quants/ and its derived kernels.
+
+
+4. Other bundled third-party libraries
+--------------------------------------
+Each retains its own licence in its directory:
+
+  third_party/cpp-httplib   (MIT)        third_party/cpp-httplib/LICENSE
+  third_party/nlohmann      (MIT)        third_party/nlohmann/LICENSE.MIT
+  third_party/spdlog        (MIT)        third_party/spdlog/LICENSE
+  third_party/utf8proc      (MIT)        third_party/utf8proc/LICENSE.md
+  third_party/xgrammar      (Apache-2.0) third_party/xgrammar/LICENSE
+  third_party/llama-jinja   (MIT)        third_party/llama-jinja/LICENSE
+
+
+Model weights
+-------------
+No model weights or tokenizer data are distributed in the Git repository.
+Model artifacts (.ninfer/.strata/.gguf/.safetensors) are excluded by
+.gitignore and remain the responsibility of the user.
+
+
+5. Qwen4-35B-A3B 65K proposal head overlay
+------------------------------------------
+The release asset `Qwen4-35B-A3B-proposal-65k.ninfer` is a row subset of the
+Qwen4-35B-A3B output head, generated from a reduced 65K token list. It is
+provided only to reproduce the measured default configuration of this
+distribution. Its use and redistribution are subject to the license of the
+base model. It is not part of the Git repository.
+
+
+6. Prebuilt binaries
+--------------------
+Prebuilt Windows binaries are distributed only through GitHub Releases, never
+through the Git history. The release bundle includes FFmpeg shared libraries
+(avcodec/avformat/avutil/swscale/swresample) and libcurl; each retains its own
+license. CUDA runtime and cuBLAS DLLs are not bundled and must be installed by
+the user under the NVIDIA CUDA Toolkit license.

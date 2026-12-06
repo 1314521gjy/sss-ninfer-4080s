@@ -1,0 +1,171 @@
+ptxas info    : 26792 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type8ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type8ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type8ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type8ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 164 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type40ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type40ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    24 bytes stack frame, 20 bytes spill stores, 36 bytes spill loads
+ptxas info    : Used 255 registers, used 0 barriers, 24 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type40ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec10moe_kernelIL9ggml_type40ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 166 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type20ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type20ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type23ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type23ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type6ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type6ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type13ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type13ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 70 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type12ELb1EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type12ELb1EEEvNS2_10MoeVecArgsE
+    8 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 72 registers, used 0 barriers, 8 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type12ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type12ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type8ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type8ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type40ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec16moe_rows1_kernelIL9ggml_type40ELb0EEEvNS2_10MoeVecArgsE
+    8 bytes stack frame, 4 bytes spill stores, 4 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 8 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi32ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi32ELb0ELb0EEEvNS2_10MoeVecArgsE
+    528 bytes stack frame, 772 bytes spill stores, 1844 bytes spill loads
+ptxas info    : Used 255 registers, used 0 barriers, 528 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi32ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi32ELb0ELb0EEEvNS2_10MoeVecArgsE
+    552 bytes stack frame, 744 bytes spill stores, 1780 bytes spill loads
+ptxas info    : Used 255 registers, used 0 barriers, 552 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type20ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type20ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 238 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type20ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type20ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 0 barriers, 488 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type23ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type23ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 240 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type23ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type23ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    8 bytes stack frame, 4 bytes spill stores, 4 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 8 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type6ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type6ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 242 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type6ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type6ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 488 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type13ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type13ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 242 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type13ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type13ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    8 bytes stack frame, 8 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 8 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type12ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type12ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 242 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type12ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type12ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    8 bytes stack frame, 4 bytes spill stores, 4 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 8 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 238 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi4ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi4ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 78 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi2ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi2ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi1ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type8ELi1ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi16ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 246 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi8ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 144 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi4ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi4ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi2ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi2ELb0ELb0EEEvNS2_10MoeVecArgsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms
+ptxas info    : Compiling entry function '_ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi1ELb0ELb0EEEvNS2_10MoeVecArgsE' for 'sm_89'
+ptxas info    : Function properties for _ZN6ninfer3ops4gguf6detail3vec15moe_rows_kernelIL9ggml_type40ELi1ELb0ELb0EEEvNS2_10MoeVecArgsE
+    8 bytes stack frame, 4 bytes spill stores, 4 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 8 bytes cumulative stack size, 488 bytes cmem[0]
+ptxas info    : Compile time = 0.000 ms

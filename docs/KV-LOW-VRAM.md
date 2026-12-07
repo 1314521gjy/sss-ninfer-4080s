@@ -62,6 +62,26 @@ Lloyd-Max 4-bit，V 走 packed INT4（G32 absmax）。它不改变模型权重�
 结论：**8K 不要用 `rk4v4`**（SIMT 路径反而慢 9–18%）；**32K 以上 c8 才出现并发收益**；
 131K 能解锁 bf16 放不下的 c8，但已贴近 32 GB 上限，第二波会明显掉速。
 
+### KV 放主机内存：`--kv-resident`（Qwen4）
+
+Qwen4 执行器自带 pinned-host KV tier，不需要新代码：
+
+```powershell
+.\ninfer-serve.exe models\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-ninfer-v3.ninfer `
+  --kv-dtype rk4v4 --kv-resident 32768 --max-context 131072 --kv-capacity 131072 ...
+```
+
+实测（130,059-token prompt，IQ3_S）：
+
+| 模式 | prefill | decode | VRAM | host KV |
+|---|---:|---:|---:|---:|
+| 全 VRAM | 4550.1 | **197.2** | 28,072 MiB | 0 |
+| `--kv-resident 32768` | 4146.3 | 174.3（−11.6%） | 27,612 MiB | 700 MiB |
+
+262K 容量下省 1.16 GiB、decode −5.3%。结论：**容量越大越划算，适合 c1/c2 长上下文**；
+c8 的 QSA 选块读量约 55 GB/s，超过 PCIe 有效 15 GB/s，host tier 不适合高并发热路径。
+`--kv-host-mib` 是 Qwen3.5 的 Linux-only 路径，Qwen4 用 `--kv-resident`。
+
 ## 质量
 
 同一 docs/code 语料（109,470 token，带 n-gram table）：

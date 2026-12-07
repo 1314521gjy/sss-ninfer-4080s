@@ -82,6 +82,10 @@ Qwen4 执行器自带 pinned-host KV tier，不需要新代码：
 c8 的 QSA 选块读量约 55 GB/s，超过 PCIe 有效 15 GB/s，host tier 不适合高并发热路径。
 `--kv-host-mib` 是 Qwen3.5 的 Linux-only 路径，Qwen4 用 `--kv-resident`。
 
+> **KVMem 不是这套。** KVMem 在独立引擎 `inkling-kvmem-019`，只支持
+> `Qwen3_5ForCausalLM`（`--kvmem-capabilities` 的 `model_architectures`），Qwen4 跑
+> `--kvmem --plan-budget` 会被拒绝。IQ3_S 的 KV 进内存只用 `--kv-resident`。
+
 ## 质量
 
 同一 docs/code 语料（109,470 token，带 n-gram table）：

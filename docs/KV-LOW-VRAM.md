@@ -1,5 +1,8 @@
 # 显存受限时的 KV 档位：`rk4v4`
 
+> **口径：本文全部实测基于主线 GSQ-RCO-IQ3_S。** README 性能表的 403.6–407.0 tok/s 是
+> UD-Q4_K_M 历史基线，不可与本文的 299.1/375.4 等数字混比。
+
 `--kv-dtype rk4v4` 是本发行版内置的 4-bit KV 档：K 走 Hadamard 旋转 + G64 RMS 定标 + 对称 16 级
 Lloyd-Max 4-bit，V 走 packed INT4（G32 absmax）。它不改变模型权重，也不需要重新量化；显存紧张时
 只改这一个参数。

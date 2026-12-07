@@ -2,6 +2,10 @@
 
 单机低延迟推理引擎发行版：Windows x64、CUDA 13.3、GGUF / llama.cpp 血统，主目标模型为 **Qwen4-35B-A3B**。
 
+> **当前主线：GSQ-RCO-IQ3_S（3.4 bit）**，配方见 `configs/qwen4-35b-a3b-iq3s-optimal.ini`（bf16 KV + ngram table）。
+> 本页性能表的 403.6–407.0 tok/s 是 **UD-Q4_K_M 历史基线**，不可与 IQ3_S 混用；IQ3_S 的数字以
+> [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md) 和 `configs/qwen4-35b-a3b-iq3s-optimal.ini` 为准。
+
 - 源码：本仓库（Apache-2.0，派生自 NInfer 上游）
 - 二进制：见 [Releases](https://github.com/1314521gjy/sss-ninfer-4080s/releases)
 - 默认参数：已固化为实测最优配方（DFlash2 K=7 + 65K proposal head）
@@ -40,7 +44,10 @@
 
 说明：能否运行取决于工件格式、量化类型与显存容量；上表只列仓库内已有配置或转换路径的家族。Qwen4-35B-A3B 的转换与 DFlash2 挂载见 [docs/USAGE.md](docs/USAGE.md)。
 
-## 性能（本机实测）
+## 性能（本机实测，UD-Q4_K_M 历史基线）
+
+> 本节是 **UD-Q4_K_M** 的冻结基线，**不是 IQ3_S 主线**。IQ3_S 的 prefill/decode 与 KV 档位见
+> `configs/qwen4-35b-a3b-iq3s-optimal.ini` 和 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)。
 
 条件：Qwen4-35B-A3B UD-Q4_K_M + DFlash2 drafter + 65K proposal head，单请求，greedy，输出 1000 token，上下文 8192，RTX 4080 SUPER 32 GB。
 

@@ -97,6 +97,24 @@ curl.exe http://127.0.0.1:8080/v1/chat/completions `
 
 不同显存的替换方案见 [docs/GPU-TUNING.md](docs/GPU-TUNING.md)，逐项参数说明见 [docs/PARAMETERS.md](docs/PARAMETERS.md)。
 
+### GSQ-RCO-IQ3_S 工件的实测基线（2026-12-07）
+
+上表是 UD-Q4_K_M 的配方。**GSQ-RCO-IQ3_S（3.4 bit）是另一个量化，配方不可互换**，其最优配置见 `configs/qwen4-35b-a3b-iq3s-optimal.ini`，两处差异：
+
+- **`--kv-dtype bf16`**（而非 `rk4v4`）：同会话实测 prefill c1 5486 → **5855 tok/s（+4.3%~+9.1%）**，decode c2/c4/c8 ±1.1%（漂移内），显存 +0.13~0.28 GiB。机制是 `sparse_attention` 的 tensor-core kernel 在 Ampere 档只放行 16-bit 存储，rk4v4 只能跑 SIMT。**该对比只在 IQ3_S 上测过，UD-Q4_K_M 上未做同会话 A/B**，所以上表仍保留 `rk4v4`。
+- **需要 `--ngram-table`**：IQ3_S 工件的 PLE 表经 `ple_inject` 注入每一层，占模型参数 39%，不是可选的加速器。
+
+聚合吞吐（greedy，`temperature=0`，cache_n=0，code 语料，3×1000 token）：
+
+| 档 | decode tok/s | prefill tok/s |
+|---|---:|---:|
+| c1 | 420 – 463（历史） | **5854.97** |
+| c2 | **421.70** | 5393.76（rk4v4 口径） |
+| c4 | 430.60（rk4v4 口径） | 5410.21（rk4v4 口径） |
+| c8 | **561.46** | — |
+
+约束：**不要设 `NINFER_ROUND_COLUMNS`**（默认 8 在 c2–c8 全部最优）；**prose 不要超过 c4**（c8 276.24 低于 c4 326.54）；**c3 是坏档**（375.71 低于 c2）。
+
 ## 目录
 
 ```

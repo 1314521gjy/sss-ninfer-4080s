@@ -47,7 +47,7 @@ Qwen4-35B-A3B UD-Q4_K_M + DFlash2 drafter 的权重约 **23.0 GiB**（本机实�
 
 1. **prefill 块大小**：`--prefill-cublas --prefill-chunk 4096` 是本机最优。5K token prompt 实测：2048 → 5866、4096 → 5963、8192 → 5365 tok/s。显存紧时降到 2048。
 2. **投机窗口**：先 `--spec dflash2 --draft-tokens 7 --draft-min-p 0.7`；低接受率负载（agent 工具调用、自由写作）回退 6。
-3. **KV 精度**：UD-Q4_K_M 默认 `rk4v4`；IQ3_S 默认 `bf16`（Ampere 上 `rk4v4` 的 prefill 慢约 10%）。显存是硬门槛时切 `rk4v4`：131K 省 1.85 GiB、decode 略快、PPL +0.15%，详见 [KV-LOW-VRAM.md](KV-LOW-VRAM.md)；`int8` 实测低约 20%，不建议。
+3. **KV 精度**：UD-Q4_K_M 默认 `rk4v4`；IQ3_S 默认 `bf16`（Ampere 上 `rk4v4` 的 prefill 慢约 10%）。显存是硬门槛时切 `rk4v4`：131K 省 1.85 GiB、PPL +0.15%；无投机 decode 约 +1.5%，**dflash2 K=7 下 code prompt 299.1→375.4 tok/s（+25.5%）**，详见 [KV-LOW-VRAM.md](KV-LOW-VRAM.md)；`int8` 实测低约 20%，不建议。
 4. **专家缓存**：只在小显存档调；从 4 GiB 起，每次加 2 GiB，看是否还在掉速。
 5. **CPU 线程**：`--expert-cpu-threads` 设为物理核数；超线程通常无益。
 6. **多卡**：容量优先用 `--devices` 层流水线；追求单请求带宽用 `--tensor-parallel`（Qwen3.5 架构支持，Qwen4 请以实测为准）。

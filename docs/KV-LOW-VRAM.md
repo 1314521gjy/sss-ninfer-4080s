@@ -19,6 +19,8 @@ Lloyd-Max 4-bit，V 走 packed INT4（G32 absmax）。它不改变模型权重�
 
 ## 实测代价与收益
 
+### 无投机（`--spec none`）
+
 平台：RTX 4080 SUPER 32 GB（sm_89），Qwen4-35B-A3B GSQ-RCO-IQ3_S（16.98 GiB），带 n-gram table，
 单请求，`--spec none`，131K 上下文容量，prompt 88,024 token，输出 32 token。
 
@@ -30,6 +32,21 @@ Lloyd-Max 4-bit，V 走 packed INT4（G32 absmax）。它不改变模型权重�
 
 32K 上下文是同一比例：`rk4v4` prefill 约 −10.1%，decode +1.9%，显存 −543 MiB。掉速只在 prefill，
 不随上下文恶化；decode 因为 KV 读带宽减半反而略快。显存节省随上下文线性增长，131K 省 1.85 GiB。
+
+### 最佳速度配置（dflash2 K=7）
+
+投机开启后 decode 重新对 KV 字节敏感。同一台机器、131K、标准 `text_code_review` prompt、输出
+256 token，`--spec dflash2 --draft-tokens 7 --draft-min-p 0.7 --lm-head-draft` + 65K proposal overlay：
+
+| KV 档 | bits/val | decode | vs bf16 | 空闲显存 |
+|---|---:|---:|---:|---:|
+| `bf16` | 16.0 | 299.1 tok/s | — | 29,899 MiB |
+| `int8`（k8v8） | 8.25 | 334.5 tok/s | +11.8% | 28,721 MiB |
+| **`rk4v4`** | **4.375** | **375.4 tok/s** | **+25.5%** | **27,955 MiB** |
+
+这是第 2–5 轮均值（第 1 轮含冷启，散布约 ±1.5%）。也就是说，`rk4v4` 不只是省显存：在投机开启的
+最佳速度配置下，它把本机 code prompt 的单流 decode 从约 300 推到约 375 tok/s。长上下文（64K/128K）
+的 decode 受 drafter 接受率和输出内容影响，不随位宽单调，不能直接套用这个比例。
 
 ## 质量
 

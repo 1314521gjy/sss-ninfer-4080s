@@ -104,9 +104,10 @@ curl.exe http://127.0.0.1:8080/v1/chat/completions `
 - **`--kv-dtype bf16`**（而非 `rk4v4`）：同会话实测 prefill c1 5486 → **5855 tok/s（+4.3%~+9.1%）**，decode c2/c4/c8 ±1.1%（漂移内），显存 +0.13~0.28 GiB。机制是 `sparse_attention` 的 tensor-core kernel 在 Ampere 档只放行 16-bit 存储，rk4v4 只能跑 SIMT。**该对比只在 IQ3_S 上测过，UD-Q4_K_M 上未做同会话 A/B**，所以上表仍保留 `rk4v4`。
 - **需要 `--ngram-table`**：IQ3_S 工件的 PLE 表经 `ple_inject` 注入每一层，占模型参数 39%，不是可选的加速器。
 
-显存受限时把 `--kv-dtype` 切回 `rk4v4`：131K 上下文实测省 1.85 GiB，prefill 约 −10.6%，decode 约
-+1.5%，PPL +0.15%，88K NIAH 2/2。它不是原版 SealKV 的 `seal4` 位流，而是同类的旋转 4-bit KV；
-完整用法、数据与边界见 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)。
+显存受限时把 `--kv-dtype` 切回 `rk4v4`：131K 上下文实测省 1.85 GiB，prefill 约 −10.6%，PPL +0.15%，
+88K NIAH 2/2。无投机时 decode 约 +1.5%；**最佳速度配置（dflash2 K=7）下 code prompt 从 299.1 提到
+375.4 tok/s（+25.5%）**。它不是原版 SealKV 的 `seal4` 位流，而是同类的旋转 4-bit KV；完整用法、数据
+与边界见 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)。
 
 聚合吞吐（greedy，`temperature=0`，cache_n=0，code 语料，3×1000 token）：
 

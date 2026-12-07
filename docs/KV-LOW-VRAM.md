@@ -1,0 +1,65 @@
+# 显存受限时的 KV 档位：`rk4v4`
+
+`--kv-dtype rk4v4` 是本发行版内置的 4-bit KV 档：K 走 Hadamard 旋转 + G64 RMS 定标 + 对称 16 级
+Lloyd-Max 4-bit，V 走 packed INT4（G32 absmax）。它不改变模型权重，也不需要重新量化；显存紧张时
+只改这一个参数。
+
+## 用法
+
+```powershell
+.\ninfer-serve.exe models\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-ninfer-v3.ninfer `
+  --kv-dtype rk4v4 `
+  --ngram-table models\Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer `
+  --gdn-state-fp16 --prefill-cublas --prefill-chunk 4096 ...
+```
+
+用配置文件时，把 `kv-dtype = bf16` 改成 `kv-dtype = rk4v4` 即可。UD-Q4_K_M 的默认配方
+（`configs/qwen4-35b-a3b-optimal.ini`）本来就是 `rk4v4`；IQ3_S 的默认配方是 `bf16`，只有显存
+不够时才切到 `rk4v4`。
+
+## 实测代价与收益
+
+平台：RTX 4080 SUPER 32 GB（sm_89），Qwen4-35B-A3B GSQ-RCO-IQ3_S（16.98 GiB），带 n-gram table，
+单请求，`--spec none`，131K 上下文容量，prompt 88,024 token，输出 32 token。
+
+| KV 档 | 显存 | prefill | decode |
+|---|---:|---:|---:|
+| `bf16` | 28,870 MiB | 7,067.5 tok/s | 154.8 tok/s |
+| `rk8v4` | 27,330 MiB（−5.3%） | 6,335.9 tok/s（−10.4%） | 156.1 tok/s（+0.8%） |
+| **`rk4v4`** | **27,019 MiB（−6.4%，−1.85 GiB）** | **6,317.8 tok/s（−10.6%）** | **157.1 tok/s（+1.5%）** |
+
+32K 上下文是同一比例：`rk4v4` prefill 约 −10.1%，decode +1.9%，显存 −543 MiB。掉速只在 prefill，
+不随上下文恶化；decode 因为 KV 读带宽减半反而略快。显存节省随上下文线性增长，131K 省 1.85 GiB。
+
+## 质量
+
+同一 docs/code 语料（109,470 token，带 n-gram table）：
+
+| 上下文 / stride | bf16 PPL | rk4v4 PPL | 差 |
+|---|---:|---:|---:|
+| 32K / 16K | 3.421329 | 3.426509 | +0.15% |
+| 65K / 32K | 1.552167 | 1.552087 | −0.005% |
+
+88K NIAH（needle 在 30% 和 70% 深度）：bf16 与 `rk4v4` 都是 2/2 命中。结论：在这个语料与检索测试上
+几乎无损；但语料是本地 docs/code、NIAH 只有 1 个 needle，真实 agent 负载仍建议抽测。
+
+## 为什么 prefill 会慢 10%
+
+`sparse_attention` 的 tensor-core kernel 在 Ampere 档只放行 16-bit 存储；`rk4v4` 在 prefill 走
+SIMT 解码路径，因此多出约 10% 的 prefill 时间。decode 的 KV 读取量减半，抵消了这部分开销，所以
+decode 略快。若更看重 prefill、且显存够，用 `bf16`；要折中可用 `rk8v4`（同样约 −10% prefill，
+只省 5.3% 显存，但 K 仍是 8-bit，质量更保守）。
+
+## 和原版 SealKV 不是同一个格式
+
+`rk4v4` 采用 SealKV / SAW-INT4 这一**路线**，不是论文原版 `seal4` 的位流：
+
+| | 原版 seal4 | 本仓库 `rk4v4` |
+|---|---|---|
+| K | CPTC L=10 trellis 码本 + Viterbi | Hadamard 旋转 + G64 RMS + Lloyd-Max **标量** 4-bit |
+| V | 码本/trellis 体系 | 不旋转 + G32 absmax INT4 |
+| BMS | 可选组件 | 未启用 |
+| attention | fused dequant-attention + sink/window | 现有 sparse attention，未改窗口 |
+
+原版 `seal4` 的 CPTC trellis 作者自报 prefill 掉 5%（4K）→ 35.5%（224K）→ 44.7%（500K）；
+本仓库的 `rk4v4` 只掉约 10% prefill，是同类的 4-bit 显存收益，但没有 trellis 的解码开销。

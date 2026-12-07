@@ -13,7 +13,7 @@
 - **投机解码**：DFlash2、MTP、DSpark、DSpine；DFlash2 在 Flash-Next 架构上支持 1–7 个 draft，默认 7。
 - **proposal head**：draft 阶段走工件内置 proposal head；可选 65K 精简 head overlay，进一步缩小 draft/verify 的词表范围。
 - **MoE 三级驻留**：路由专家可放在 GPU 显存、pinned host 内存或工件文件（`--expert-residency device|host|disk`），并支持持久 GPU 专家缓存与 CPU 参与计算。
-- **KV 压缩**：bf16、fp8、int8、rk4v4、rk8v4、nvfp4、k8v4 等；Qwen3.5 家族在 Linux 可把 KV 扩到主机内存。
+- **KV 压缩**：bf16、fp8、int8、rk4v4、rk8v4、nvfp4、k8v4 等；显存受限时用 `--kv-dtype rk4v4`，用法与实测见 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)；Qwen3.5 家族在 Linux 可把 KV 扩到主机内存。
 - **CUDA Graph**：decode / verify / draft 默认使用 CUDA Graph；host/disk 专家在 Windows 上可显式开启。
 - **多卡**：`--devices` 层流水线，或 `--tensor-parallel` 张量并行（按卡带宽与空闲显存自动分配）。
 - **多模型路由**：`--models-dir` 按目录加载 `.ninfer` 工件，按需换入换出。
@@ -103,6 +103,10 @@ curl.exe http://127.0.0.1:8080/v1/chat/completions `
 
 - **`--kv-dtype bf16`**（而非 `rk4v4`）：同会话实测 prefill c1 5486 → **5855 tok/s（+4.3%~+9.1%）**，decode c2/c4/c8 ±1.1%（漂移内），显存 +0.13~0.28 GiB。机制是 `sparse_attention` 的 tensor-core kernel 在 Ampere 档只放行 16-bit 存储，rk4v4 只能跑 SIMT。**该对比只在 IQ3_S 上测过，UD-Q4_K_M 上未做同会话 A/B**，所以上表仍保留 `rk4v4`。
 - **需要 `--ngram-table`**：IQ3_S 工件的 PLE 表经 `ple_inject` 注入每一层，占模型参数 39%，不是可选的加速器。
+
+显存受限时把 `--kv-dtype` 切回 `rk4v4`：131K 上下文实测省 1.85 GiB，prefill 约 −10.6%，decode 约
++1.5%，PPL +0.15%，88K NIAH 2/2。它不是原版 SealKV 的 `seal4` 位流，而是同类的旋转 4-bit KV；
+完整用法、数据与边界见 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)。
 
 聚合吞吐（greedy，`temperature=0`，cache_n=0，code 语料，3×1000 token）：
 

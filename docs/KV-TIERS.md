@@ -5,11 +5,14 @@
 （12-07，nvcc 13.3.33，sm_89）。原始日志与 JSON 在
 `e:\推理引擎优化\docs\research\kv-tier-seal-20261208\results-m0\`。
 
-> **口径警告（2026-12-08 下午复测）**：历史 375.4 tok/s 是 PowerShell 发送的 prompt，
-> 返回内容出现 mojibake（`# C++ å½æ°åæ...`），prompt 很可能也被同样的编码破坏；且它是
-> 第 2–5 轮均值、256 token 输出。用 Python 正确 UTF-8 重发同一 `text_code_review.json`：
-> 全 VRAM 第 2–5 轮均值 **315.7 tok/s**（输出 136 token），`--kv-resident 98304` **274.1**。
-> 所以 **375.4 不能作为当前 prompt 的目标**；短 prompt 下 streaming 反而慢 13%。
+> **口径警告（2026-12-08 下午复测）**：用户说的“之前都是四百左右”是 **8K 场景**，正确：
+> IQ3_S、bf16、8K、LRU prompt（52 token）、1000 token、DFlash2 K=7 实测
+> **401.5 / 404.3 / 377.5 tok/s**，与历史 403.6–407.0 一致；这条全 VRAM 路径本轮没有改。
+> 下面 131K/262K/NIAH 的数字是**长上下文场景**，不能与 8K 的 400 直接比。
+> 历史 375.4 是 PowerShell 发送的 prompt，返回 mojibake（`# C++ å½æ°åæ...`），prompt 很可能
+> 也被同样的编码破坏；且是第 2–5 轮均值、256 token 输出。用 Python 正确 UTF-8 重发同一
+> `text_code_review.json`：全 VRAM 第 2–5 轮均值 **315.7 tok/s**（输出 136 token），
+> `--kv-resident 98304` **274.1**。短 prompt 下 streaming 反而慢 13%。
 > NIAH 128K 稳态：全 VRAM **175.4**，98304 **191.7（+9.3%）**——streaming 只在长上下文划算。
 > 短任务请用 `configs/qwen4-35b-a3b-iq3s-optimal.ini`（全 VRAM）。
 

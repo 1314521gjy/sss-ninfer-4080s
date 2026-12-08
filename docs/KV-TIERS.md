@@ -140,18 +140,25 @@ mean-K 只会更差，所以 `kvmem` 形态保留的是它的**会话/冷层生�
 
 ## 8. 硬件下限：8 GB 能不能跑 1M？
 
-**不能（Qwen4-35B-A3B IQ3_S，当前引擎）。** 2026-12-08 在 32 GB 卡上模拟：
+**内存上贴边，速度上不达标。** Qwen4 支持 `--expert-residency host|disk`，专家可以进
+pinned host/工件文件；第一次探测带了 `--vision`，把视觉塔（约 0.83 GiB 权重 + 0.89 GiB
+workspace）算进了 GPU。关掉视觉、`--prefill-chunk 128`、`--expert-cache-mib 0`、
 `--expert-residency host`、`--max-context 1048576`、`--kv-resident 98304`：
 
 | 配置 | 非专家权重 | 1M state | workspace | 设备 KV | 实测 GPU |
 |---|---:|---:|---:|---:|---:|
-| chunk 1024，expert cache 512 MiB | 4.21 GiB | 1.89 GiB | 5.45 GiB | 0.53 GiB | **13.9 GiB** |
-| chunk 128，expert cache 0 | 4.21 GiB | 1.89 GiB | 2.30 GiB | 0.53 GiB | **10.28 GiB** |
+| 带 vision，chunk 1024 | 4.21 GiB | 1.89 GiB | 5.45 GiB | 0.53 GiB | 13.9 GiB |
+| 带 vision，chunk 128 | 4.21 GiB | 1.89 GiB | 2.30 GiB | 0.53 GiB | 10.28 GiB |
+| **无 vision，chunk 128** | **3.38 GiB** | 1.89 GiB | 1.41 GiB | 0.53 GiB | **8.62 GiB**（含桌面/驱动 ~1.2 GiB） |
 
-最小配置仍 10.28 GiB > 8 GB；且 chunk 128 的 1M prefill 约 68 min、130K decode 约 40 tok/s，
-谈不上“不错的速度”。1M 质量也未验证（QSA 每层只读 2048 token）。
+引擎自身分配约 **7.31 GiB**；8 GB 卡在无头/最小桌面时**可能**放下，普通 Windows 桌面
+会贴边甚至 OOM。`--prefill-chunk` 最小 128，workspace 1.41 GiB 已是下限。
 
-- 35B-A3B + 1M 的现实最低是 **16 GB**（13.9 GiB 能放下，慢）；24 GB 更稳。
-- 8 GB + 1M 需要换 4B–8B 级、原生长上下文的小模型，并继续用 rk4v4 + host/SSD KV。
-- KV 分层已解决 1M KV（host 5.6 GiB + 设备 525 MiB），但 8 GB 的瓶颈是权重 4.21 GiB +
-  state 1.89 GiB + workspace 2.3–5.5 GiB，不是 KV。
+速度：host 专家 + chunk 128 的 1M 预填约 **68 分钟**（245 tok/s），130K decode 约
+**40 tok/s**；质量未验证（QSA 每层只读 2048 token）。所以 8 GB 只能算“也许能跑起来”，
+不是“不错的速度”。12 GB 更稳，16 GB 才有余量。
+
+- 8 GB 必须关 vision（或 `--vision-residency cpu/overlay`）、chunk 128、host experts、
+  expert cache 0、rk4v4 + host KV；先用真实 8 GB 卡验证能否启动。
+- 要“不错的速度”，换 4B–8B 级、原生 1M 的小模型。
+- KV 分层已解决 1M KV（host 5.6 GiB + 设备 525 MiB），8 GB 的瓶颈变成权重/state/workspace。

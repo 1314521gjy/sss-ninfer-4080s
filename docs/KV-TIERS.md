@@ -5,6 +5,14 @@
 （12-07，nvcc 13.3.33，sm_89）。原始日志与 JSON 在
 `e:\推理引擎优化\docs\research\kv-tier-seal-20261208\results-m0\`。
 
+> **口径警告（2026-12-08 下午复测）**：历史 375.4 tok/s 是 PowerShell 发送的 prompt，
+> 返回内容出现 mojibake（`# C++ å½æ°åæ...`），prompt 很可能也被同样的编码破坏；且它是
+> 第 2–5 轮均值、256 token 输出。用 Python 正确 UTF-8 重发同一 `text_code_review.json`：
+> 全 VRAM 第 2–5 轮均值 **315.7 tok/s**（输出 136 token），`--kv-resident 98304` **274.1**。
+> 所以 **375.4 不能作为当前 prompt 的目标**；短 prompt 下 streaming 反而慢 13%。
+> NIAH 128K 稳态：全 VRAM **175.4**，98304 **191.7（+9.3%）**——streaming 只在长上下文划算。
+> 短任务请用 `configs/qwen4-35b-a3b-iq3s-optimal.ini`（全 VRAM）。
+
 > 口径：这组数字是同一构建、同一轮 CPU 有编译负载时跑的；绝对值会漂，**同一张表内的相对关系**
 > 才是指标。历史 UD-Q4_K_M 的 403–407 tok/s 不适用，勿混比。
 

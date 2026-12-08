@@ -178,6 +178,7 @@ workspace）算进了 GPU。关掉视觉、`--prefill-chunk 128`、`--expert-cac
 | 12 GB | 32K | 128 | 5,120 | 11,352 | **263.0** | 12gb 改 cache5120 |
 | 16 GB | 32K | 128 | 7,168 | 13,408 | 344.1 | 16gb 改 cache7168 |
 | 16 GB | 32K | 128 | 8,192 | 14,394 | **366.2** | `qwen4-35b-a3b-16gb.ini` |
+| 8 GB | **1M** | 128 | 0 | **6,602** | 33.8（短 prompt） | `qwen4-35b-a3b-8gb-1m.ini` |
 
 结论：
 
@@ -185,5 +186,7 @@ workspace）算进了 GPU。关掉视觉、`--prefill-chunk 128`、`--expert-cac
    和 host experts + 1 GiB 专家缓存。
 2. 8K 可到 115 tok/s（cache1792，余量约 326 MiB，真机桌面高时降 cache）。
 3. 12 GB 可到 226–263 tok/s；16 GB 目标 300+。
-4. 1M 不在本表：仍需 S3 弹性 state/KV，当前 8 GB + 1M 是容量模式，不是快档。
+4. 1M 容量模式已经能在 8 GB 启动：ctx1M / chunk128 / `--kv-resident 32768` /
+   expert-cache 0 / 无 spec / embedding host = **6,602 MiB**，短 prompt decode 33.8 tok/s，
+   prefill 101.6 tok/s（1M 全量预填约 165 min）。它是容量模式，不是快档。
 5. 小卡配方全部显式开关；8K device 全 VRAM 的 ~400 tok/s 默认不受影响。

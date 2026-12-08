@@ -137,3 +137,21 @@ mean-K 只会更差，所以 `kvmem` 形态保留的是它的**会话/冷层生�
 3. 恢复后首段 decode 有预热差（131K 154 vs 183；262K 97 vs 244），延迟敏感时先跑一次短
    warmup，不要用首段数字判断方案。
 4. c8 一律全 VRAM + 4-bit；host/SSD 只服务 c1/c2 长上下文和会话水合。
+
+## 8. 硬件下限：8 GB 能不能跑 1M？
+
+**不能（Qwen4-35B-A3B IQ3_S，当前引擎）。** 2026-12-08 在 32 GB 卡上模拟：
+`--expert-residency host`、`--max-context 1048576`、`--kv-resident 98304`：
+
+| 配置 | 非专家权重 | 1M state | workspace | 设备 KV | 实测 GPU |
+|---|---:|---:|---:|---:|---:|
+| chunk 1024，expert cache 512 MiB | 4.21 GiB | 1.89 GiB | 5.45 GiB | 0.53 GiB | **13.9 GiB** |
+| chunk 128，expert cache 0 | 4.21 GiB | 1.89 GiB | 2.30 GiB | 0.53 GiB | **10.28 GiB** |
+
+最小配置仍 10.28 GiB > 8 GB；且 chunk 128 的 1M prefill 约 68 min、130K decode 约 40 tok/s，
+谈不上“不错的速度”。1M 质量也未验证（QSA 每层只读 2048 token）。
+
+- 35B-A3B + 1M 的现实最低是 **16 GB**（13.9 GiB 能放下，慢）；24 GB 更稳。
+- 8 GB + 1M 需要换 4B–8B 级、原生长上下文的小模型，并继续用 rk4v4 + host/SSD KV。
+- KV 分层已解决 1M KV（host 5.6 GiB + 设备 525 MiB），但 8 GB 的瓶颈是权重 4.21 GiB +
+  state 1.89 GiB + workspace 2.3–5.5 GiB，不是 KV。

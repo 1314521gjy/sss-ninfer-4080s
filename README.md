@@ -17,7 +17,7 @@
 - **投机解码**：DFlash2、MTP、DSpark、DSpine；DFlash2 在 Flash-Next 架构上支持 1–7 个 draft，默认 7。
 - **proposal head**：draft 阶段走工件内置 proposal head；可选 65K 精简 head overlay，进一步缩小 draft/verify 的词表范围。
 - **MoE 三级驻留**：路由专家可放在 GPU 显存、pinned host 内存或工件文件（`--expert-residency device|host|disk`），并支持持久 GPU 专家缓存与 CPU 参与计算。
-- **KV 压缩**：bf16、fp8、int8、rk4v4、rk8v4、nvfp4、k8v4 等；显存受限时用 `--kv-dtype rk4v4`，用法与实测见 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)；Qwen3.5 家族在 Linux 可把 KV 扩到主机内存。
+- **KV 压缩**：bf16、fp8、int8、rk4v4、rk8v4、nvfp4、k8v4 等；显存受限时用 `--kv-dtype rk4v4`，用法与实测见 [docs/KV-LOW-VRAM.md](docs/KV-LOW-VRAM.md)；Qwen3.5 家族在 Linux 可把 KV 扩到主机内存。Qwen4 的 streaming / 磁盘会话 / 组合三形态见 [docs/KV-TIERS.md](docs/KV-TIERS.md)。
 - **CUDA Graph**：decode / verify / draft 默认使用 CUDA Graph；host/disk 专家在 Windows 上可显式开启。
 - **多卡**：`--devices` 层流水线，或 `--tensor-parallel` 张量并行（按卡带宽与空闲显存自动分配）。
 - **多模型路由**：`--models-dir` 按目录加载 `.ninfer` 工件，按需换入换出。

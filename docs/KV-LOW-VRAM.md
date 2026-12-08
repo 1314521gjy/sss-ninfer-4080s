@@ -85,6 +85,8 @@ c8 的 QSA 选块读量约 55 GB/s，超过 PCIe 有效 15 GB/s，host tier 不�
 > **KVMem 不是这套。** KVMem 在独立引擎 `inkling-kvmem-019`，只支持
 > `Qwen3_5ForCausalLM`（`--kvmem-capabilities` 的 `model_architectures`），Qwen4 跑
 > `--kvmem --plan-budget` 会被拒绝。IQ3_S 的 KV 进内存只用 `--kv-resident`。
+> Qwen4 的 streaming / 磁盘会话 / 组合三形态与 2026-12-08 实测见 [KV-TIERS.md](KV-TIERS.md)
+> （131K `--kv-resident 98304` decode 200.2 vs 全 VRAM 139.2；磁盘恢复 TTFT 32.2 s → 1.48 s）。
 
 ## 质量
 

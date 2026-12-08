@@ -162,3 +162,28 @@ workspace）算进了 GPU。关掉视觉、`--prefill-chunk 128`、`--expert-cac
   expert cache 0、rk4v4 + host KV；先用真实 8 GB 卡验证能否启动。
 - 要“不错的速度”，换 4B–8B 级、原生 1M 的小模型。
 - KV 分层已解决 1M KV（host 5.6 GiB + 设备 525 MiB），8 GB 的瓶颈变成权重/state/workspace。
+
+## 9. 小卡档：8/12/16 GB 实测（2026-12-08）
+
+条件：IQ3_S、rk4v4、DFlash2 K=7、host experts、`--expert-cpu-threads 6`、
+`--no-prefix-reuse`、无 vision；LRU 52-token prompt、输出 256；整卡 `nvidia-smi`
+（含约 1.15 GiB 桌面）。
+
+| 卡 | ctx | chunk | cache MiB | 整卡 MiB | decode tok/s | 配置 |
+|---:|---:|---:|---:|---:|---:|---|
+| 8 GB | 32K | 128 | 1,024 | 7,265 | **100.4** | `qwen4-35b-a3b-8gb.ini` |
+| 8 GB | 16K | 128 | 1,536 | 7,708 | 101.2 | 8gb 改 ctx/cache |
+| 8 GB | 8K | 128 | 1,792 | 7,866 | 115.0 | 8gb 改 ctx/cache |
+| 12 GB | 32K | 128 | 4,096 | 10,359 | 226.8 | `qwen4-35b-a3b-12gb.ini` |
+| 12 GB | 32K | 128 | 5,120 | 11,352 | **263.0** | 12gb 改 cache5120 |
+| 16 GB | 32K | 128 | 7,168 | 13,408 | 344.1 | 16gb 改 cache7168 |
+| 16 GB | 32K | 128 | 8,192 | 14,394 | **366.2** | `qwen4-35b-a3b-16gb.ini` |
+
+结论：
+
+1. **8 GB 可以 32K + 100 tok/s**，关键是 `chunk 128`（比 512 省约 1.4 GiB workspace）
+   和 host experts + 1 GiB 专家缓存。
+2. 8K 可到 115 tok/s（cache1792，余量约 326 MiB，真机桌面高时降 cache）。
+3. 12 GB 可到 226–263 tok/s；16 GB 目标 300+。
+4. 1M 不在本表：仍需 S3 弹性 state/KV，当前 8 GB + 1M 是容量模式，不是快档。
+5. 小卡配方全部显式开关；8K device 全 VRAM 的 ~400 tok/s 默认不受影响。

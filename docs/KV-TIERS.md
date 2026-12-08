@@ -110,3 +110,27 @@ mean-K 只会更差，所以 `kvmem` 形态保留的是它的**会话/冷层生�
 
 4 KiB 每 token 换页不可行（Qwen4 每 token 5120 个 QSA block，c1 40 tok/s 就要约 20 万 IOPS）。
 冷层必须按 64-token/128 KiB 批量水合；1M int8 KV 约 10.3 GiB，按 5.1 GB/s 约 2 s。
+
+## 7. 档位选择（按实际场景）
+
+| 场景 | 推荐配置 | 关键理由 |
+|---|---|---|
+| 短上下文 ≤8K，c1/c8 | `qwen4-35b-a3b-iq3s-optimal.ini`，全 VRAM，bf16 | 8K 下 rk4v4 反而慢 9–18%；streaming 无容量压力，短 prompt 实测 −13% |
+| 32K c8 | 全 VRAM + `--kv-dtype rk4v4` | c8 32K：rk4v4 595 vs bf16 531；host/SSD 在 c8 不可行 |
+| 131K c1/c2，单会话长上下文 | `qwen4-35b-a3b-iq3s-streaming.ini`（rk4v4 + `--kv-resident 98304`） | NIAH 128K 稳态 191.7 vs 全 VRAM 175.4（+9.3%），省约 0.9 GiB |
+| 131K/262K，多会话/换会话/冷启动 | `qwen4-35b-a3b-iq3s-kvmem.ini` 或 `combined.ini` | TTFT 32.2 s → 1.48 s（131K）、26.9 s → 4.0 s（262K），输出一致 |
+| 262K c1 | 全 VRAM 或 combined + `--kv-resident 131072` | 194.8 vs 历史全 VRAM 202.4，省 1.16 GiB；196608 掉到 162 |
+| 1M | 未验证；需 rk4v4 + host/SSD | 1M bf16 约 20 GiB、int8 约 10.3 GiB；本机未实跑 |
+| 质量优先 | 全 VRAM + bf16 | rk4v4 PPL +0.15%（32K 语料）、NIAH 2/2，但 prefill −10% |
+| 显存紧、短上下文 | 全 VRAM + rk4v4 | 省 1.85 GiB（131K），但 8K decode 变慢 |
+
+操作注意：
+
+1. `--kv-resident` 是**按 max-context 预分配**，不感知单次请求的实际 prompt 长度。混合短/长
+   请求的服务建议开两个实例/端口：短请求走全 VRAM，长请求走 streaming/combined；或者按
+   业务把长上下文请求路由到单独端口。
+2. 磁盘冷层只在**干净停机**时 `spill_to_disk`：`POST /shutdown`（需 `--admin-token`）或
+   Ctrl+Break；直接 kill 不会写最后一张镜像。
+3. 恢复后首段 decode 有预热差（131K 154 vs 183；262K 97 vs 244），延迟敏感时先跑一次短
+   warmup，不要用首段数字判断方案。
+4. c8 一律全 VRAM + 4-bit；host/SSD 只服务 c1/c2 长上下文和会话水合。

@@ -138,21 +138,9 @@ mean-K 只会更差，所以 `kvmem` 形态保留的是它的**会话/冷层生�
    warmup，不要用首段数字判断方案。
 4. c8 一律全 VRAM + 4-bit；host/SSD 只服务 c1/c2 长上下文和会话水合。
 
-## 8. 硬件下限：8 GB 能不能跑 1M？
+## 8. 硬件下限：Qwen4-35B-A3B 在 8 GB 上跑 1M
 
-先分清两件事：**8 GB 短/中上下文确实能跑得不错**。项目自己的 8 GB 实测
-（`docs/performance/small-cards-2026-10.md`）：
-
-| 模型 | 上下文 | decode | 峰值显存 |
-|---|---:|---:|---:|
-| Ternary Bonsai 2 27B | 4,096 | 50.1 tok/s | 7.3 GiB |
-| Qwen3.8-Flash-Next Q2_0，host experts | 32,768 | 30.6–33.0 tok/s | 7.0 GiB |
-| Qwen3.8-Flash-Next Q2_0，disk experts | 32,768 | 16.4–17.6 tok/s | 6.2 GiB |
-
-Bonsai 在 8 GB 上最大上下文 24,576（rk4v4），Flash-Next 测到 32,768；**没有 8 GB + 1M 的
-记录**。Qwen4-35B-A3B 的 1M 是另一个量级：
-
-**内存上贴边，速度上不达标。** Qwen4 支持 `--expert-residency host|disk`，专家可以进
+只讨论 Qwen4 主线，不混其他模型。Qwen4 支持 `--expert-residency host|disk`，专家可以进
 pinned host/工件文件；第一次探测带了 `--vision`，把视觉塔（约 0.83 GiB 权重 + 0.89 GiB
 workspace）算进了 GPU。关掉视觉、`--prefill-chunk 128`、`--expert-cache-mib 0`、
 `--expert-residency host`、`--max-context 1048576`、`--kv-resident 98304`：

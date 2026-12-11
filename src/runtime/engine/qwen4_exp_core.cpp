@@ -241,10 +241,10 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
         throw std::invalid_argument("--spec dflash2 drafts 1 to 7 tokens a round: the drafter "
                                     "predicts blocks of 8 positions");
     }
-    // --ngram-draft-tokens rides --spec mtp only: a copy round widens the verification the MTP
-    // block verifies in, while a DFlash2/DSpine round verifies its drafter's own block. The
-    // product layer names the copy width even when no copy drafting is possible, so a drafter
-    // without copies ignores it rather than refusing the whole run.
+    // --ngram-draft-tokens rides --spec mtp or dflash2: an MTP copy round widens the
+    // verification the MTP block verifies in; a DFlash2 round caps the copy at its block width
+    // and a copy row skips the drafter there. Other drafters ignore it rather than refusing the
+    // whole run, since the product layer names the copy width even when no copy is possible.
     if (mtp && speculative.ngram_draft_tokens > 15) {
         throw std::invalid_argument(family + "'s n-gram copy proposals verify up to 15 tokens a "
                                     "round");
@@ -418,7 +418,10 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
     executor.sequences       = options.max_concurrency;
     // A suffix copy round verifies up to its own window; the MTP block still drafts
     // --draft-tokens steps, so the wider verification costs nothing when no copy fires.
-    const std::uint32_t copy_drafts = mtp ? speculative.ngram_draft_tokens : 0;
+    // DFlash2 takes copies too, capped at its block width: a copy row skips the drafter.
+    const std::uint32_t copy_drafts =
+        mtp ? speculative.ngram_draft_tokens
+            : (dflash2 ? std::min(speculative.ngram_draft_tokens, speculative.draft_tokens) : 0);
     executor.draft_tokens    = drafts ? std::max(speculative.draft_tokens, copy_drafts) : 0;
     executor.dflash2         = dflash2;
     executor.dspine          = dspine;
@@ -635,11 +638,20 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
                                speculative.ngram_min_match);
         }
         if (!mtp && speculative.ngram_draft_tokens != 0) {
-            publish_diagnostic(options.diagnostic_observer, DiagnosticLevel::Info,
-                               "%s drafts with its %s only; n-gram copy proposals "
-                               "(--ngram-draft-tokens) are not available for it",
-                               family.c_str(), dflash2 ? "DFlash2 drafter"
-                                       : (dspine ? "DSpine drafter" : "MTP block"));
+            if (dflash2) {
+                publish_diagnostic(
+                    options.diagnostic_observer, DiagnosticLevel::Info,
+                    "%s: suffix copy proposals alongside its DFlash2 block, up to %u tokens "
+                    "a round from matches of %u or more (--ngram-draft-tokens)",
+                    family.c_str(),
+                    std::min(speculative.ngram_draft_tokens, speculative.draft_tokens),
+                    speculative.ngram_min_match);
+            } else {
+                publish_diagnostic(options.diagnostic_observer, DiagnosticLevel::Info,
+                                   "%s drafts with its %s only; n-gram copy proposals "
+                                   "(--ngram-draft-tokens) are not available for it",
+                                   family.c_str(), dspine ? "DSpine drafter" : "MTP block");
+            }
         }
     }
     if (executor.rope_yarn.active()) {
@@ -867,6 +879,9 @@ struct Qwen4ExpCore::Impl {
     // verifies its own window, so `verify_drafts` is the wider of it and the MTP steps.
     const std::uint32_t copy_drafts;
     const std::uint32_t copy_min_match;
+    // DFlash2's copy window cannot run past its own block, so it takes a qualifying copy
+    // without the MTP gate's past-the-window requirement.
+    const bool copy_past_window;
     const std::uint32_t verify_drafts; // the round's widest verification, one bonus included
     const std::uint32_t lookup_ngram; // --lookup-ngram: tokens a context lookup matches; 0 is off
     // Under the automatic drafting with a CPU share of host experts' misses, the widest
@@ -925,7 +940,7 @@ struct Qwen4ExpCore::Impl {
     // slot's token counts before the round, which a round that keeps fewer tokens than it
     // licensed restores.
     DeviceBuffer spec_drafts, spec_targets, spec_extents, spec_lengths, spec_licensed, spec_counts,
-        spec_accepted, spec_anchors, spec_columns, counts_backup;
+        spec_accepted, spec_anchors, spec_columns, spec_copied, counts_backup;
     std::unique_ptr<PinnedHostBuffer> host_spec;
 
     // The context cache past the sequences (context_image_store.h): images of the prefixes they
@@ -966,8 +981,12 @@ struct Qwen4ExpCore::Impl {
           drafts(options.speculative.draft_tokens),
           copy_drafts(options.speculative.backend == SpeculativeBackend::Mtp
                           ? options.speculative.ngram_draft_tokens
-                          : 0),
+                          : (options.speculative.backend == SpeculativeBackend::DFlash2
+                                 ? std::min(options.speculative.ngram_draft_tokens,
+                                            options.speculative.draft_tokens)
+                                 : 0)),
           copy_min_match(options.speculative.ngram_min_match),
+          copy_past_window(options.speculative.backend != SpeculativeBackend::DFlash2),
           verify_drafts(i.executor->draft_tokens()),
           lookup_ngram(options.speculative.lookup_ngram),
           round_tokens(options.speculative.automatic ? i.executor->cpu_share_tokens() : 0),
@@ -1055,8 +1074,9 @@ struct Qwen4ExpCore::Impl {
             spec_accepted = plane(1);
             spec_anchors  = plane(1);
             spec_columns  = plane(1);
+            spec_copied   = plane(1);
             counts_backup = DeviceBuffer(rows * domain * sizeof(std::int32_t));
-            host_spec     = std::make_unique<PinnedHostBuffer>(rows * (verify_drafts + width + 5) *
+            host_spec     = std::make_unique<PinnedHostBuffer>(rows * (verify_drafts + width + 6) *
                                                                sizeof(std::int32_t));
         }
         sample_workspace                 = std::make_unique<WorkspaceArena>(workspace);
@@ -3312,7 +3332,8 @@ struct Qwen4ExpCore::Impl {
                 ledger.push_back(anchors[j]);
                 const std::uint32_t found =
                     runtime::suffix_draft(ledger, copy_min_match, copy_drafts, steps,
-                                          all_drafts.data() + j * verify_drafts);
+                                          all_drafts.data() + j * verify_drafts,
+                                          copy_past_window);
                 ledger.pop_back();
                 if (found != 0) {
                     copied[j]        = 1;
@@ -3493,6 +3514,11 @@ struct Qwen4ExpCore::Impl {
         // Past the licensed run (b * (k + 2) + b * w + 2 * b): the rows' first columns.
         auto* staged_starts = staged + b * (k + 4) + b * w;
         std::copy(starts.begin(), starts.end(), staged_starts);
+        // Which rows' drafts came from a copy of their own sequence, for the acceptance switch.
+        auto* staged_copied = staged_starts + b;
+        for (std::size_t j = 0; j < b; ++j) {
+            staged_copied[j] = looked_up[j] != 0 ? 1 : 0;
+        }
         CUDA_CHECK(
             cudaMemcpyAsync(spec_drafts.p, staged, b * k * 4, cudaMemcpyHostToDevice, stream));
         CUDA_CHECK(
@@ -3500,6 +3526,8 @@ struct Qwen4ExpCore::Impl {
         CUDA_CHECK(cudaMemcpyAsync(spec_lengths.p, staged + b * k + b, b * 4,
                                    cudaMemcpyHostToDevice, stream));
         CUDA_CHECK(cudaMemcpyAsync(spec_columns.p, staged_starts, b * 4, cudaMemcpyHostToDevice,
+                                   stream));
+        CUDA_CHECK(cudaMemcpyAsync(spec_copied.p, staged_copied, b * 4, cudaMemcpyHostToDevice,
                                    stream));
         const auto rows_n         = static_cast<std::int32_t>(b);
         const Tensor logits       = executor.logits(static_cast<std::uint32_t>(verified_columns));
@@ -3545,10 +3573,11 @@ struct Qwen4ExpCore::Impl {
         {
             auto scope = sample_workspace->scope();
             const Tensor column_starts(spec_columns.p, DType::I32, {rows_n});
+            const Tensor copied_rows_flag(spec_copied.p, DType::I32, {rows_n});
             ops::speculative_accept_coupled_drafts(
                 targets, logits, drafted, extents, lengths, round_anchors, licensed, counts,
                 accepted, static_cast<std::int32_t>(domain), device_config, *sample_workspace,
-                stream, &column_starts);
+                stream, &column_starts, &copied_rows_flag);
         }
         auto* host = staged + b * (k + 2);
         CUDA_CHECK(

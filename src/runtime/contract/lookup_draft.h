@@ -118,13 +118,19 @@ namespace ninfer::runtime {
 // this from losing to the MTP block (fixed-ngram lookup without it decoded 160-173 tok/s where K=3
 // MTP decoded 174-180, 2026-12-06, Qwen4-35B-A3B).
 //
-// Returns the number of drafts written, 0 when no copy runs past the neural window.
+// Returns the number of drafts written, 0 when no copy qualified.
+//
+// `past_neural_window` keeps the MTP gate: a copy only replaces the neural block when it runs
+// past it. DFlash2 passes false: its block width and the copy window are both capped by
+// --draft-tokens, so a copy can never run past the block; a qualifying copy takes the row and
+// the drafter skips it there, which is the same trade the MTP gate makes at a wider window.
 inline constexpr std::size_t kSuffixHistoryTokens = 64;
 
 [[nodiscard]] inline std::uint32_t suffix_draft(std::span<const TokenId> ledger,
                                                 std::uint32_t minimum_match,
                                                 std::uint32_t max_drafts,
-                                                std::uint32_t neural_drafts, TokenId* out) {
+                                                std::uint32_t neural_drafts, TokenId* out,
+                                                bool past_neural_window = true) {
     if (minimum_match == 0 || max_drafts == 0 || out == nullptr) { return 0; }
     const std::size_t size = ledger.size();
     if (size <= minimum_match) { return 0; }
@@ -142,9 +148,14 @@ inline constexpr std::size_t kSuffixHistoryTokens = 64;
         const auto available = static_cast<std::uint32_t>(
             std::min<std::size_t>(max_drafts, size - start));
         // Two source tokens stay beyond a full window: one for the target's bonus, one for neural
-        // completion where the source ends.
-        const std::uint32_t drafts = std::min(max_drafts, available > 2U ? available - 2U : 0U);
-        if (available < max_drafts + 2U && drafts <= neural_drafts) { continue; }
+        // completion where the source ends. A copy row that skips the drafter (DFlash2) has no
+        // neural completion to leave room for, so it fills the window.
+        const std::uint32_t reserve = past_neural_window ? 2U : 0U;
+        const std::uint32_t drafts =
+            std::min(max_drafts, available > reserve ? available - reserve : 0U);
+        if (past_neural_window && available < max_drafts + 2U && drafts <= neural_drafts) {
+            continue;
+        }
         if (matched == best_matched && drafts <= best_drafts) { continue; }
         best_matched = matched;
         best_start   = start;

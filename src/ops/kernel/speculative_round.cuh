@@ -657,7 +657,9 @@ __launch_bounds__(kSamplerGroupBlock) __global__ void speculative_sampling_group
     std::int32_t* licensed_counts, std::int32_t* accepted, const SamplingConfig* configs,
     std::int32_t token_domain, std::int32_t cols, std::int32_t partial_blocks,
     std::int32_t group_count, std::int32_t physical_rows, SamplingWorkspace workspace,
-    std::size_t workspace_row_stride, const std::int32_t* column_starts) {
+    std::size_t workspace_row_stride, const std::int32_t* column_starts,
+    std::int32_t regret_max_divergences, std::int32_t regret_min_column,
+    const std::int32_t* copied_rows) {
     pdl::enter();
     const int row   = static_cast<int>(blockIdx.z);
     const int group = static_cast<int>(blockIdx.x);
@@ -687,7 +689,34 @@ __launch_bounds__(kSamplerGroupBlock) __global__ void speculative_sampling_group
 
             if (tid == 0 && col == 0 && group == 0) {
                 int a = 0;
-                while (a < extent && row_targets[a] == row_drafts[a]) { ++a; }
+                // Optional lossy route (default off, regret_max_divergences == 0 keeps the strict
+                // loop below verbatim): a diverged column may still be accepted, at most
+                // `regret_max_divergences` times per round and only at column indices
+                // >= `regret_min_column`. The divergence is forgiven only when the *next* drafted
+                // column still matches the target, which is the only corroboration available without
+                // an extra logit scan; it bounds the damage to one position instead of an open-ended
+                // trajectory branch. Callers that need the first token exact set regret_min_column=1.
+                //
+                // Rows flagged in `copied_rows` (suffix-copy / lookup proposals) always take the
+                // strict loop: their drafts are tokens from elsewhere in the sequence, so a forgiven
+                // mismatch there pastes in a token whose context never held, which measured as a
+                // 64%->21% pass@1 collapse on HumanEval-164 while neural rows stayed level.
+                const bool copy_row = copied_rows != nullptr && copied_rows[row] != 0;
+                if (regret_max_divergences > 0 && !copy_row) {
+                    int crossed = 0;
+                    while (a < extent) {
+                        if (row_targets[a] == row_drafts[a]) {
+                            ++a;
+                            continue;
+                        }
+                        if (crossed >= regret_max_divergences || a < regret_min_column) { break; }
+                        if (a + 1 >= extent || row_targets[a + 1] != row_drafts[a + 1]) { break; }
+                        ++crossed;
+                        ++a;
+                    }
+                } else {
+                    while (a < extent && row_targets[a] == row_drafts[a]) { ++a; }
+                }
                 const int t_star = row_targets[a];
                 // Dense only: this statement lives in the else of `if constexpr (SparseProposal)`, so it
                 // is instantiated with SparseProposal == false and token counts are updated.
@@ -698,9 +727,14 @@ __launch_bounds__(kSamplerGroupBlock) __global__ void speculative_sampling_group
                 speculative_store_accept_result<true>(
                     row_drafts, k, row, a, t_star, lengths, anchors, row_tokens, licensed_counts,
                     accepted, &cfg,
+                    // The committed span is checked against the token this round actually licenses:
+                    // drafts below `a` (equal to the target's when nothing was forgiven) and the
+                    // target token at `a`.
                     speculative_commit_span_is_finite(
                         row_logits, a, physical_rows,
-                        [&](std::int32_t column) { return row_targets[column]; }));
+                        [&](std::int32_t column) {
+                            return column < a ? row_drafts[column] : row_targets[column];
+                        }));
             }
         }
         return;

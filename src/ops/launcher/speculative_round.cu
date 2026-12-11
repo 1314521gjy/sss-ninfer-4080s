@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <cstdlib>
 
 namespace ninfer::ops::detail {
 
@@ -71,6 +72,33 @@ void speculative_overlay_copy_proposals_launch(const Tensor& copy_rows, const Te
 
 namespace {
 
+// Lossy acceptance switch, read once per process. `NINFER_SPEC_REGRET_MAX` is how many diverged
+// columns a round may forgive (0 = strict greedy acceptance, the default) and
+// `NINFER_SPEC_REGRET_MIN_COL` is the lowest column index that may be forgiven (0 = the first draft
+// token may be forgiven too, 1 = the first token stays exact). A forgiven column is committed as the
+// draft token, so the round emits one token the target's argmax did not endorse; the kernel only
+// forgives it when the following column still matches (see speculative_round.cuh).
+struct SpeculativeRegretSettings {
+    std::int32_t max_divergences = 0;
+    std::int32_t min_column      = 0;
+};
+
+SpeculativeRegretSettings speculative_regret_settings() {
+    static const SpeculativeRegretSettings settings = [] {
+        SpeculativeRegretSettings out;
+        if (const char* text = std::getenv("NINFER_SPEC_REGRET_MAX"); text != nullptr) {
+            const int value = std::atoi(text);
+            if (value > 0) { out.max_divergences = value; }
+        }
+        if (const char* text = std::getenv("NINFER_SPEC_REGRET_MIN_COL"); text != nullptr) {
+            const int value = std::atoi(text);
+            if (value > 0) { out.min_column = value; }
+        }
+        return out;
+    }();
+    return settings;
+}
+
 template <typename Logit>
 void accept_coupled_drafts_typed(const Tensor& target_tokens, const Tensor& logits,
                                  const Tensor& drafts, const Tensor& current_extents,
@@ -78,7 +106,7 @@ void accept_coupled_drafts_typed(const Tensor& target_tokens, const Tensor& logi
                                  Tensor& licensed_counts, Tensor& accepted,
                                  std::int32_t token_domain, const SamplingConfig* configs,
                                  const std::int32_t* column_starts, DeviceSpan workspace,
-                                 cudaStream_t stream) {
+                                 cudaStream_t stream, const std::int32_t* copied_rows) {
     const std::int32_t physical_rows = logits.ne[0];
     const std::int32_t cols          = drafts.ne[0] + 1;
     const std::int32_t batch         = drafts.ne[1];
@@ -112,6 +140,7 @@ void accept_coupled_drafts_typed(const Tensor& target_tokens, const Tensor& logi
     const dim3 batched_group_grid(static_cast<unsigned int>(groups),
                                   static_cast<unsigned int>(cols),
                                   static_cast<unsigned int>(batch));
+    const SpeculativeRegretSettings regret = speculative_regret_settings();
     CUDA_CHECK(pdl::launch_consumer(
         {dim3(batched_group_grid), dim3(kSamplerGroupBlock), 0, stream},
         speculative_sampling_group_finalize_kernel<Logit, false>,
@@ -122,7 +151,7 @@ void accept_coupled_drafts_typed(const Tensor& target_tokens, const Tensor& logi
         static_cast<std::int32_t*>(licensed_tokens.data),
         static_cast<std::int32_t*>(licensed_counts.data), static_cast<std::int32_t*>(accepted.data),
         configs, token_domain, cols, partial_blocks, groups, physical_rows, scratch, layout.bytes,
-        column_starts));
+        column_starts, regret.max_divergences, regret.min_column, copied_rows));
     CUDA_CHECK(cudaGetLastError());
 }
 
@@ -182,7 +211,10 @@ void accept_sparse_drafts_typed(const Tensor& target_tokens, const Tensor& logit
         static_cast<std::int32_t*>(licensed_counts.data),
         static_cast<std::int32_t*>(accepted_drafts.data), configs, token_domain, cols,
         partial_blocks, groups, physical_rows, scratch, layout.bytes,
-        static_cast<const std::int32_t*>(nullptr)));
+        static_cast<const std::int32_t*>(nullptr),
+        // The sparse route has its own ballot-based greedy loop and does not implement the regret
+        // switch; it is passed 0 so a stale NINFER_SPEC_REGRET_* can never change its behaviour.
+        0, 0, nullptr));
 
     CUDA_CHECK(cudaGetLastError());
 }
@@ -196,16 +228,19 @@ void speculative_accept_coupled_drafts_launch(const Tensor& target_tokens, const
                                               Tensor& accepted, std::int32_t token_domain,
                                               const SamplingConfig* configs,
                                               const std::int32_t* column_starts,
-                                              DeviceSpan workspace, cudaStream_t stream) {
+                                              DeviceSpan workspace, cudaStream_t stream,
+                                              const std::int32_t* copied_rows) {
     if (logits.dtype == DType::FP32) {
         accept_coupled_drafts_typed<float>(target_tokens, logits, drafts, current_extents, lengths,
                                            anchors, licensed_tokens, licensed_counts, accepted,
-                                           token_domain, configs, column_starts, workspace, stream);
+                                           token_domain, configs, column_starts, workspace, stream,
+                                           copied_rows);
         return;
     }
     accept_coupled_drafts_typed<__nv_bfloat16>(
         target_tokens, logits, drafts, current_extents, lengths, anchors, licensed_tokens,
-        licensed_counts, accepted, token_domain, configs, column_starts, workspace, stream);
+        licensed_counts, accepted, token_domain, configs, column_starts, workspace, stream,
+        copied_rows);
 }
 
 void speculative_accept_sparse_drafts_launch(

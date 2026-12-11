@@ -132,6 +132,10 @@ void speculative_overlay_copy_proposals(const Tensor& copy_rows, const Tensor& c
  * Workspace:
  *   Caller-owned transient storage reported by
  *   speculative_accept_coupled_drafts_workspace_capacity_bytes().
+ *
+ * copied_rows (optional, one Int32 per row): non-zero marks a row whose drafts were proposed by
+ *   copying an earlier span of its own sequence (suffix copy / lookup). Such a row always takes the
+ *   strict path -- the lossy acceptance switch (NINFER_SPEC_REGRET_*) never applies to it.
  */
 void speculative_accept_coupled_drafts(const Tensor& target_tokens, const Tensor& logits,
                                        const Tensor& drafts, const Tensor& current_extents,
@@ -139,7 +143,8 @@ void speculative_accept_coupled_drafts(const Tensor& target_tokens, const Tensor
                                        Tensor& licensed_counts, Tensor& accepted,
                                        std::int32_t token_domain, const SamplingConfig* configs,
                                        WorkspaceArena& workspace, cudaStream_t stream,
-                                       const Tensor* column_starts = nullptr);
+                                       const Tensor* column_starts = nullptr,
+                                       const Tensor* copied_rows = nullptr);
 
 // Caller-owned transient capacity over the inclusive draft-count and batch intervals.
 // The raw-greedy execution envelope requires no workspace.

@@ -73,14 +73,22 @@ void speculative_overlay_copy_proposals_launch(const Tensor& copy_rows, const Te
 namespace {
 
 // Lossy acceptance switch, read once per process. `NINFER_SPEC_REGRET_MAX` is how many diverged
-// columns a round may forgive (0 = strict greedy acceptance, the default) and
+// columns a round may forgive (0 = strict greedy acceptance, the default),
 // `NINFER_SPEC_REGRET_MIN_COL` is the lowest column index that may be forgiven (0 = the first draft
-// token may be forgiven too, 1 = the first token stays exact). A forgiven column is committed as the
-// draft token, so the round emits one token the target's argmax did not endorse; the kernel only
-// forgives it when the following column still matches (see speculative_round.cuh).
+// token may be forgiven too, 1 = the first token stays exact), `NINFER_SPEC_REGRET_G` is ASD's
+// regret gate in nats (default 4.0 once the switch is on; an explicit 0 restores the ungated
+// recall-only variant), `NINFER_SPEC_REGRET_COPY=1` lets copied rows be forgiven as well (default 0)
+// and `NINFER_SPEC_REGRET_DEBUG=1` dumps every divergence point's logit gap.
+// A forgiven column is committed as the draft token, so the round emits one token the target's
+// argmax did not endorse; the kernel only forgives it when the following column still matches (see
+// speculative_round.cuh). Measured on HumanEval-164 (2026-12-11): G=4.0 gives 62.6% acceptance,
+// 5.38 tokens/round, 6 new failures / 7 new passes against strict.
 struct SpeculativeRegretSettings {
     std::int32_t max_divergences = 0;
     std::int32_t min_column      = 0;
+    std::int32_t include_copy    = 0;
+    std::int32_t debug           = 0;
+    float gap                    = 4.0F;
 };
 
 SpeculativeRegretSettings speculative_regret_settings() {
@@ -93,6 +101,16 @@ SpeculativeRegretSettings speculative_regret_settings() {
         if (const char* text = std::getenv("NINFER_SPEC_REGRET_MIN_COL"); text != nullptr) {
             const int value = std::atoi(text);
             if (value > 0) { out.min_column = value; }
+        }
+        if (const char* text = std::getenv("NINFER_SPEC_REGRET_COPY"); text != nullptr) {
+            out.include_copy = std::atoi(text) != 0 ? 1 : 0;
+        }
+        if (const char* text = std::getenv("NINFER_SPEC_REGRET_DEBUG"); text != nullptr) {
+            out.debug = std::atoi(text) != 0 ? 1 : 0;
+        }
+        if (const char* text = std::getenv("NINFER_SPEC_REGRET_G"); text != nullptr) {
+            const double value = std::atof(text);
+            out.gap            = value > 0.0 ? static_cast<float>(value) : 0.0F;
         }
         return out;
     }();
@@ -151,7 +169,8 @@ void accept_coupled_drafts_typed(const Tensor& target_tokens, const Tensor& logi
         static_cast<std::int32_t*>(licensed_tokens.data),
         static_cast<std::int32_t*>(licensed_counts.data), static_cast<std::int32_t*>(accepted.data),
         configs, token_domain, cols, partial_blocks, groups, physical_rows, scratch, layout.bytes,
-        column_starts, regret.max_divergences, regret.min_column, copied_rows));
+        column_starts, regret.max_divergences, regret.min_column, copied_rows, regret.gap,
+        regret.debug, regret.include_copy));
     CUDA_CHECK(cudaGetLastError());
 }
 
@@ -214,7 +233,7 @@ void accept_sparse_drafts_typed(const Tensor& target_tokens, const Tensor& logit
         static_cast<const std::int32_t*>(nullptr),
         // The sparse route has its own ballot-based greedy loop and does not implement the regret
         // switch; it is passed 0 so a stale NINFER_SPEC_REGRET_* can never change its behaviour.
-        0, 0, nullptr));
+        0, 0, nullptr, 0.0F, 0, 0));
 
     CUDA_CHECK(cudaGetLastError());
 }

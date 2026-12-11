@@ -1539,7 +1539,7 @@ struct Executor::Impl {
         }
         // --dump-hidden and --dmtp-residual read the MTP block's state beside a masked drafter;
         // they never draft through its head, whose declaration the proposal head above owns.
-        if (options.mtp_catch_up && !mtp) { plan_mtp(false); }
+        if (options.mtp_catch_up && !mtp) { plan_mtp(options.mtp_first_token); }
         const bool native_host = model.options().experts == ExpertResidency::Host &&
             std::any_of(layers.begin(), layers.end(), [](const auto& layer) { return layer.moe.native.has_value(); });
         if (native_host && options.sequences != 1) {
@@ -8608,7 +8608,8 @@ struct Executor::Impl {
                         std::span<std::int32_t> out, std::span<std::uint32_t> extents = {},
                         std::uint32_t steps                         = 0,
                         std::span<const ops::SamplingConfig> configs = {},
-                        std::span<const std::int32_t> verify_lengths = {}) {
+                        std::span<const std::int32_t> verify_lengths = {},
+                        bool force_mtp                              = false) {
         require_drafts("draft");
         const std::size_t b      = batch.size();
         const std::size_t stride = options.draft_tokens;
@@ -8636,9 +8637,12 @@ struct Executor::Impl {
             }
             drafting.push_back(sequence);
         }
-        if (drafter) {
+        if (drafter && !force_mtp) {
             draft_dflash2(drafting, anchors, out, extents, k);
             return static_cast<std::uint32_t>(k);
+        }
+        if (!mtp) {
+            throw std::logic_error("qwen4_exp draft: the MTP block is not loaded");
         }
         RankBinding bind(device, model.head_rank());
         RankState& rank = ranks[model.head_rank()];
@@ -9467,8 +9471,8 @@ std::uint32_t Executor::draft(std::span<const std::uint32_t> sequences,
                               std::span<const std::int32_t> anchors, std::span<std::int32_t> out,
                               std::span<std::uint32_t> extents, std::uint32_t steps,
                               std::span<const ops::SamplingConfig> configs,
-                              std::span<const std::int32_t> lengths) {
-    return impl_->draft(sequences, anchors, out, extents, steps, configs, lengths);
+                              std::span<const std::int32_t> lengths, bool force_mtp) {
+    return impl_->draft(sequences, anchors, out, extents, steps, configs, lengths, force_mtp);
 }
 
 void Executor::verify(std::span<const std::uint32_t> sequences,

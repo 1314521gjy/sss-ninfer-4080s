@@ -358,6 +358,14 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
     }
     inspect.complete();
     install_device_route_profile_for(options, device);
+    // NINFER_SPEC_MTP_FIRST=1 with --spec dflash2: the MTP block drafts one token beside the
+    // masked drafter and that token replaces column 0 of each neural row's proposal (a hard
+    // hand-off: MTP guesses the first token, DFlash2 diffuses the rest). The block is loaded and
+    // kept in step with the commits; it never replaces the drafter for the other columns.
+    const bool mtp_first = dflash2 && [] {
+        const char* text = std::getenv("NINFER_SPEC_MTP_FIRST");
+        return text != nullptr && std::atoi(text) != 0;
+    }();
     models::qwen4_exp::LoadOptions load;
     load.artifact     = options.artifact_path;
     load.ranks        = device.size();
@@ -366,7 +374,8 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
     load.expert_host_bytes = options.hybrid_experts.host_bytes;
     load.host_embedding    = options.embedding_residency == EmbeddingResidency::Host;
     load.vision       = options.enable_vision;
-    load.mtp          = mtp || !options.dump_hidden.empty() || !options.dmtp_residual.empty();
+    load.mtp          = mtp || mtp_first || !options.dump_hidden.empty() ||
+                        !options.dmtp_residual.empty();
     load.proposal     = proposal;
     load.dflash2      = dflash2;
     load.loop_depth   = options.loop_depth;
@@ -467,10 +476,13 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
         options.dump_hidden_tokens != 0 ? options.dump_hidden_tokens
                                         : EngineOptions::kDefaultDumpHiddenTokens;
     executor.dmtp_residual = options.dmtp_residual;
-    executor.mtp_catch_up  = !options.dump_hidden.empty() || !options.dmtp_residual.empty();
+    executor.mtp_catch_up  = !options.dump_hidden.empty() || !options.dmtp_residual.empty() ||
+                            mtp_first;
     // DFlash2 never drafts from the MTP block; the pending stacks alone feed the dump and the
-    // residual, so the per-commit MTP layer advance would be pure cost.
-    executor.mtp_pending_only = executor.mtp_catch_up && dflash2;
+    // residual, so the per-commit MTP layer advance would be pure cost. The hard hand-off does
+    // draft from it, so it needs the full advance.
+    executor.mtp_pending_only = executor.mtp_catch_up && dflash2 && !mtp_first;
+    executor.mtp_first_token  = mtp_first;
     executor.verify_head_65k  = options.verify_head_65k;
     instance->executor = std::make_unique<models::qwen4_exp::Executor>(*model, device, executor);
     // Tensor parallelism takes chunks of kTensorPrefillChunk when every device keeps room for them:
@@ -3280,6 +3292,21 @@ struct Qwen4ExpCore::Impl {
     void speculative_round(const std::vector<std::shared_ptr<Request>>& batch) {
         auto& executor      = *instance.executor;
         const std::size_t b = batch.size();
+        // NINFER_SPEC_MTP_FIRST (read once): see the load site for what the switch does.
+        static const bool mtp_first = [] {
+            const char* text = std::getenv("NINFER_SPEC_MTP_FIRST");
+            return text != nullptr && std::atoi(text) != 0;
+        }();
+        static const bool mtp_first_trace = [] {
+            const char* text = std::getenv("NINFER_SPEC_MTP_FIRST_TRACE");
+            return text != nullptr && std::atoi(text) != 0;
+        }();
+        static int mtp_first_trace_budget = 24;
+        const auto trace_this_row = [&] {
+            if (!mtp_first_trace || mtp_first_trace_budget <= 0) { return false; }
+            --mtp_first_trace_budget;
+            return true;
+        };
         std::vector<std::uint32_t> sequences;
         std::vector<TokenId> anchors;
         for (const auto& request : batch) {
@@ -3394,6 +3421,27 @@ struct Qwen4ExpCore::Impl {
                             mtp_extents[m],
                             all_drafts.begin() + std::ptrdiff_t(j * verify_drafts));
                 draft_extents[j] = mtp_extents[m++];
+            }
+            // NINFER_SPEC_MTP_FIRST: the MTP block drafts one token as well, and that token takes
+            // column 0 of each neural row's proposal -- a copy row keeps its copy. DFlash2 diffs the
+            // remaining columns, so the round still proposes a full block; the target verifies every
+            // column, so the output is the target's either way and only the accept length moves.
+            if (mtp_first) {
+                std::vector<std::int32_t> first(mtp_sequences.size() * verify_drafts);
+                std::vector<std::uint32_t> one(mtp_sequences.size(), 1);
+                executor.draft(mtp_sequences, mtp_anchors, first, one, 1, mtp_configs, mtp_lengths,
+                               true);
+                for (std::size_t j = 0, m = 0; j < b; ++j) {
+                    if (looked_up[j]) { continue; }
+                    const std::int32_t mtp_token = first[m * verify_drafts];
+                    if (trace_this_row()) {
+                        std::fprintf(stderr, "MTPFIRST row=%zu mtp=%d dflash2=%d copy=%d\n", j,
+                                     mtp_token, all_drafts[j * verify_drafts],
+                                     static_cast<int>(copied[j]));
+                    }
+                    all_drafts[j * verify_drafts] = mtp_token;
+                    ++m;
+                }
             }
         }
         // Each row verifies the drafts its output/thinking budget leaves room for (the correction

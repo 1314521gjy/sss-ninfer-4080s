@@ -659,7 +659,8 @@ __launch_bounds__(kSamplerGroupBlock) __global__ void speculative_sampling_group
     std::int32_t group_count, std::int32_t physical_rows, SamplingWorkspace workspace,
     std::size_t workspace_row_stride, const std::int32_t* column_starts,
     std::int32_t regret_max_divergences, std::int32_t regret_min_column,
-    const std::int32_t* copied_rows) {
+    const std::int32_t* copied_rows, float regret_gap, std::int32_t regret_debug,
+    std::int32_t regret_include_copy) {
     pdl::enter();
     const int row   = static_cast<int>(blockIdx.z);
     const int group = static_cast<int>(blockIdx.x);
@@ -697,20 +698,35 @@ __launch_bounds__(kSamplerGroupBlock) __global__ void speculative_sampling_group
                 // an extra logit scan; it bounds the damage to one position instead of an open-ended
                 // trajectory branch. Callers that need the first token exact set regret_min_column=1.
                 //
-                // Rows flagged in `copied_rows` (suffix-copy / lookup proposals) always take the
-                // strict loop: their drafts are tokens from elsewhere in the sequence, so a forgiven
-                // mismatch there pastes in a token whose context never held, which measured as a
-                // 64%->21% pass@1 collapse on HumanEval-164 while neural rows stayed level.
+                // `regret_gap` > 0 adds ASD's regret gate: the divergence is admissible only when the
+                // target was nearly indifferent there, logit(target) - logit(draft) <= regret_gap
+                // (nats, so the draft keeps at least exp(-g) of the argmax probability). The verify
+                // logits of that column are already in VRAM, so the test is two loads.
+                //
+                // Rows flagged in `copied_rows` (suffix-copy / lookup proposals) take the strict loop
+                // unless `regret_include_copy` says otherwise.
                 const bool copy_row = copied_rows != nullptr && copied_rows[row] != 0;
-                if (regret_max_divergences > 0 && !copy_row) {
+                const bool regret_row =
+                    regret_max_divergences > 0 && (regret_include_copy != 0 || !copy_row);
+                const Logit* row_logits = logits + first_column * physical_rows;
+                if (regret_row) {
                     int crossed = 0;
                     while (a < extent) {
                         if (row_targets[a] == row_drafts[a]) {
                             ++a;
                             continue;
                         }
+                        const std::int64_t base = static_cast<std::int64_t>(a) * physical_rows;
+                        const float gap = static_cast<float>(row_logits[base + row_targets[a]]) -
+                                          static_cast<float>(row_logits[base + row_drafts[a]]);
+                        if (regret_debug != 0) {
+                            printf("NINFER_GAP col=%d gap=%.4f target=%d draft=%d extent=%d "
+                                   "copy=%d\n",
+                                   a, gap, row_targets[a], row_drafts[a], extent, copy_row ? 1 : 0);
+                        }
                         if (crossed >= regret_max_divergences || a < regret_min_column) { break; }
                         if (a + 1 >= extent || row_targets[a + 1] != row_drafts[a + 1]) { break; }
+                        if (regret_gap > 0.0F && gap > regret_gap) { break; }
                         ++crossed;
                         ++a;
                     }
@@ -723,7 +739,6 @@ __launch_bounds__(kSamplerGroupBlock) __global__ void speculative_sampling_group
                 // Spelled `true` rather than `!SparseProposal` because the double negative
                 // reads as if it could disable the counts here, which it cannot.
                 static_assert(!SparseProposal, "dense finalize path only");
-                const Logit* row_logits = logits + first_column * physical_rows;
                 speculative_store_accept_result<true>(
                     row_drafts, k, row, a, t_star, lengths, anchors, row_tokens, licensed_counts,
                     accepted, &cfg,

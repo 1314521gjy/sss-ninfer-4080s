@@ -120,6 +120,10 @@ struct ExecutorOptions {
     // --dmtp-residual only need the target's pending stacks, so catch-up keeps those and skips
     // stage_mtp/mtp_pass (the whole MTP layer advance) instead of running it on every commit.
     bool mtp_pending_only = false;
+    // NINFER_SPEC_MTP_FIRST with --spec dflash2: the MTP block drafts one token beside the masked
+    // drafter and that token replaces column 0 of each neural row's proposal (hard hand-off: MTP
+    // guesses the first token, DFlash2 diffuses the rest). Needs the full catch-up.
+    bool mtp_first_token = false;
     // Verify through the 65K proposal head (a verbatim row subset of the text output head): the
     // verify logits are exact on its rows and -inf elsewhere, so corrections outside the shortlist
     // become impossible. Needs a DFlash2 drafter whose proposal head is attached.
@@ -378,7 +382,8 @@ public:
                         std::span<const std::int32_t> anchors, std::span<std::int32_t> out,
                         std::span<std::uint32_t> extents = {}, std::uint32_t steps = 0,
                         std::span<const ops::SamplingConfig> configs = {},
-                        std::span<const std::int32_t> lengths       = {});
+                        std::span<const std::int32_t> lengths       = {},
+                        bool force_mtp = false);
     // Runs 1..draft_tokens() + 1 tokens of each sequence (its anchor, then its drafts) at its next
     // positions without committing them, and leaves the logits of every token in logits(), one
     // column per token, sequence after sequence. The sequences' positions and states stay where

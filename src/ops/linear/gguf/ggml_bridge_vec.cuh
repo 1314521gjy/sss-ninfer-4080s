@@ -1946,6 +1946,29 @@ inline int moe_up_warps() {
     return warps;
 }
 
+// Occupancy selector (wave ledger, 2026-12-15; adopted defaults): NINFER_DECODE_UP_MIN_BLOCKS=0|5|6
+// and NINFER_DECODE_DOWN_MIN_BLOCKS=0|6|7 set the IQ3_S decode kernels' minimum resident blocks
+// per multiprocessor. Defaults: up 5 (96 regs, no stack; the old route's 128 regs spilled 16
+// bytes), down 6 (80 regs, no stack; 96 regs spilled 16 bytes) — nsys median kernel time -8.5%
+// (up) and -2.8% (down); same arithmetic, sha unchanged. 0 keeps the old compiled route.
+inline int decode_up_min_blocks() {
+    static const int blocks = [] {
+        const char* text = std::getenv("NINFER_DECODE_UP_MIN_BLOCKS");
+        const int value  = text != nullptr ? std::atoi(text) : 5;
+        return value == 0 || value == 5 || value == 6 ? value : 5;
+    }();
+    return blocks;
+}
+
+inline int decode_down_min_blocks() {
+    static const int blocks = [] {
+        const char* text = std::getenv("NINFER_DECODE_DOWN_MIN_BLOCKS");
+        const int value  = text != nullptr ? std::atoi(text) : 6;
+        return value == 0 || value == 6 || value == 7 ? value : 6;
+    }();
+    return blocks;
+}
+
 // The up kernel's blocks: four warps over 8 consecutive rows, two rows each, so a lane's unrolled
 // loads fit its registers with four blocks on a multiprocessor: a call's blocks stream through the
 // multiprocessors instead of running in whole waves of one block each. Four blocks make a
@@ -1961,8 +1984,9 @@ inline constexpr int kUpGroupBlocks = QK8_1 / kUpRows;
 // order, so every row's sums are moe_kernel's. The block stores the middles; with quantized
 // middles the last of a group's four blocks to finish then quantizes the group's 32 values of
 // every pair (one warp per pair, quantize_vector_kernel's arithmetic).
-template <ggml_type type, int T, bool Cooperative, int K, int Warps = kUpWarps>
-__launch_bounds__(Warps * 32, Warps >= 8 ? 2 : 4) __global__ void moe_decode_up_kernel(MoeDecodeUpArgs p) {
+template <ggml_type type, int T, bool Cooperative, int K, int Warps = kUpWarps,
+          int MinBlocks = (Warps >= 8 ? 2 : 4)>
+__launch_bounds__(Warps * 32, MinBlocks) __global__ void moe_decode_up_kernel(MoeDecodeUpArgs p) {
     ninfer::pdl::arch_enter();
     using D                   = Decoder<type>;
     constexpr int kTable      = D::kTableWords > 0 ? D::kTableWords : 4;
@@ -2187,7 +2211,7 @@ inline constexpr int kDownHalves = Slices <= 16 ? 2 : 1;
 // slot y's down rows; every pass and slice is unrolled with unconditional loads as in
 // moe_decode_up, and a lane's two rows share each input load.
 template <ggml_type type, int T, int W, int Passes>
-__launch_bounds__(kVecWarps * 32) __global__ void moe_decode_down_kernel(MoeDecodeDownArgs p) {
+__device__ __forceinline__ void moe_decode_down_body(const MoeDecodeDownArgs& p) {
     ninfer::pdl::arch_enter();
     using D                 = Decoder<type>;
     constexpr int kTable    = D::kTableWords > 0 ? D::kTableWords : 4;
@@ -2362,6 +2386,17 @@ __launch_bounds__(kVecWarps * 32) __global__ void moe_decode_down_kernel(MoeDeco
     if (threadIdx.x == 0) { *p.counter = 0; }
 }
 
+template <ggml_type type, int T, int W, int Passes>
+__launch_bounds__(kVecWarps * 32) __global__ void moe_decode_down_kernel(MoeDecodeDownArgs p) {
+    moe_decode_down_body<type, T, W, Passes>(p);
+}
+
+template <ggml_type type, int T, int W, int Passes, int MinBlocks>
+__launch_bounds__(kVecWarps * 32, MinBlocks) __global__ void moe_decode_down_kernel_mb(
+    MoeDecodeDownArgs p) {
+    moe_decode_down_body<type, T, W, Passes>(p);
+}
+
 // The prepared down product of one token, row-major: block x takes rows [16 x, 16 x + 16) of
 // every slot's expert, warp w rows 16 x + 2 w and the next (a lane both, or with half warps one
 // each). A row's weighted products of all the call's pairs are summed in fixed point in registers
@@ -2503,6 +2538,24 @@ void moe_decode_up_chunk(const MoeDecodeUpArgs& args, cudaStream_t stream) {
         args.qs != nullptr ? 0
                            : std::size_t(columns) * K +
                                  std::size_t(columns) * (K / QK8_1) * (sizeof(half2) + sizeof(int));
+    if constexpr (type == GGML_TYPE_IQ3_S && !Cooperative && Warps == 4 && T == 4) {
+        const int mb = decode_up_min_blocks();
+        if (mb == 5 || mb == 6) {
+            if (mb == 5) {
+                ninfer::pdl::launch_arch(dim3(groups, args.slots, 1), Warps * 32, shared_bytes,
+                                         stream,
+                                         moe_decode_up_kernel<type, T, Cooperative, K, Warps, 5>,
+                                         args);
+            } else {
+                ninfer::pdl::launch_arch(dim3(groups, args.slots, 1), Warps * 32, shared_bytes,
+                                         stream,
+                                         moe_decode_up_kernel<type, T, Cooperative, K, Warps, 6>,
+                                         args);
+            }
+            check(cudaGetLastError(), "moe decode up launch");
+            return;
+        }
+    }
     ninfer::pdl::launch_arch(dim3(groups, args.slots, 1), Warps * 32, shared_bytes, stream,
                              moe_decode_up_kernel<type, T, Cooperative, K, Warps>, args);
     check(cudaGetLastError(), "moe decode up launch");
@@ -2528,6 +2581,20 @@ void moe_decode_down_chunk(const MoeDecodeDownArgs& args, cudaStream_t stream) {
     }
     const int per_block = 2 * kDownHalves<W / 32> * kVecWarps * Passes;
     const int groups    = (args.rows + per_block - 1) / per_block;
+    if constexpr (type == GGML_TYPE_IQ3_S && T == 8 && Passes == 1) {
+        const int mb = decode_down_min_blocks();
+        if (mb == 6 || mb == 7) {
+            if (mb == 6) {
+                ninfer::pdl::launch_arch(dim3(groups, args.slots, 1), kVecWarps * 32, 0, stream,
+                                         moe_decode_down_kernel_mb<type, T, W, Passes, 6>, args);
+            } else {
+                ninfer::pdl::launch_arch(dim3(groups, args.slots, 1), kVecWarps * 32, 0, stream,
+                                         moe_decode_down_kernel_mb<type, T, W, Passes, 7>, args);
+            }
+            check(cudaGetLastError(), "moe decode down launch");
+            return;
+        }
+    }
     ninfer::pdl::launch_arch(dim3(groups, args.slots, 1), kVecWarps * 32, 0, stream,
                              moe_decode_down_kernel<type, T, W, Passes>, args);
     check(cudaGetLastError(), "moe decode down launch");

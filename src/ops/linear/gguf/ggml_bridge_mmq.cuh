@@ -9,6 +9,7 @@
 
 #include <climits>
 #include <cstdint>
+#include <cstdlib>
 #include <mutex>
 #include <type_traits>
 
@@ -409,8 +410,22 @@ void moe_matrix_product_impl(const void* const* experts, std::int64_t row_bytes,
         throw std::invalid_argument("gguf moe matrix product: invalid geometry");
     }
     // `aligned`: every expert's base pointer is 16-byte aligned; the row stride sets the copy.
+    int columns = (pairs + max_active - 1) / max_active;
+    // Wave ledger experiment (2026-12-15; default 32): a single-expert call (the shared expert,
+    // max_active 1) of many tokens picks the widest column tile and leaves a few dozen CTAs.
+    // NINFER_SHARED_TILE_J=16|32|64|0 caps the tile there, so more column tiles share the rows
+    // (0 = the old widest-tile route). nsys: the Q8_0 one-expert matrix kernels drop 22.5% in
+    // total (-10.3 s of 45.9 s) with 32, session kernel total -1.6%, both fixed shas unchanged.
+    if (max_active == 1) {
+        static const int shared_cap = [] {
+            const char* text = std::getenv("NINFER_SHARED_TILE_J");
+            const int value  = text != nullptr ? std::atoi(text) : 32;
+            return value == 0 || value == 16 || value == 32 || value == 64 ? value : 32;
+        }();
+        if (shared_cap > 0 && columns > shared_cap) { columns = shared_cap; }
+    }
     const MatrixLaunch launch =
-        select_moe_launch<type, prec>(rows, k, (pairs + max_active - 1) / max_active, tail,
+        select_moe_launch<type, prec>(rows, k, columns, tail,
                                       aligned ? async_copy_width<type>(row_bytes, 0) : 0);
     if (launch.J == 0) {
         throw std::invalid_argument("gguf moe matrix product: no tile fits this geometry");
